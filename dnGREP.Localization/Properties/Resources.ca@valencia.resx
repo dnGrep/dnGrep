@@ -3531,4 +3531,21 @@ Defineix el patró o text que cal cercar dins del conjunt de fitxers. Ha de ser 
   <data name="ReplaceLog_ReplacedTextIsNotShownForMultilineOrXPathReplace" xml:space="preserve">
     <value>el text substituït no es mostra en les substitucions multilínia o mitjançant XPath</value>
   </data>
+  <data name="Options_SearchMemoryLimit" xml:space="preserve">
+    <value>Límit de memòria per als fitxers cercats en paral·lel (% de la memòria instal·lada)</value>
+  </data>
+  <data name="Options_SearchMemoryLimitHint" xml:space="preserve">
+    <value>Els fitxers grans esperen per començar fins que acaben els altres. Un límit més baix consumeix menys memòria, però pot alentir la cerca en fitxers molt grans. Si un fitxer supera el límit, s'hi realitza la cerca igualment. El límit és una estimació; per tant, la memòria utilitzada pot ser una poc superior. Seleccioneu «Sense límit fix» per desactivar el límit.</value>
+  </data>
+  <data name="Options_SearchMemoryNoFixedLimit" xml:space="preserve">
+    <value>Sense límit fix</value>
+  </data>
+  <data name="Options_ArchiveMemoryThreshold" xml:space="preserve">
+    <value>Extraure fitxers comprimits a la memòria fins a (MB)</value>
+  </data>
+  <data name="Options_ArchiveMemoryThresholdHint" xml:space="preserve">
+    <value>Per guanyar velocitat, descomprimeix els fitxers arxivats fins a esta mida a la memòria RAM.
+Els fitxers més grans (i tots els que superen els 2 GB) es descomprimeixen en fitxers temporals al disc.
+Establiu-ho a 0 per utilitzar sempre el disc. El màxim és 2047 MB.</value>
+  </data>
 </root>
