@@ -284,9 +284,15 @@ namespace dnGREP.Engines
                     encoding = fileData.Encoding;
                 }
 
+                // a binary file is searched for its text strings unless the user chose a code page
+                bool searchBinaryStrings = fileData.IsBinary && encoding == Encoding.Default &&
+                    !Utils.IsPluginFile(innerFileName) && GrepCore.UseBinaryStrings(searchType);
+
                 StartingFileSearch?.Invoke(this, new DataEventArgs<string>(innerFileName));
 
-                IGrepEngine engine = GrepEngineFactory.GetSearchEngine(innerFileName, searchParams, fileFilter, searchType);
+                IGrepEngine engine = searchBinaryStrings ?
+                    GrepEngineFactory.CreateBinaryStringsEngine(searchParams, fileFilter) :
+                    GrepEngineFactory.GetSearchEngine(innerFileName, searchParams, fileFilter, searchType);
                 innerFileResults = engine.Search(stream, fileData, searchPattern, searchType, searchOptions, encoding, pauseCancelToken);
 
                 if (innerFileResults.Count != 0)
@@ -312,7 +318,11 @@ namespace dnGREP.Engines
 
                             pauseCancelToken.WaitWhilePausedOrThrowIfCancellationRequested();
 
-                            result.SearchResults = Utils.GetLinesEx(streamReader, result.Matches, engine.LinesBefore, engine.LinesAfter);
+                            // the binary strings engine has already read the lines, with their byte offsets
+                            if (!searchBinaryStrings)
+                            {
+                                result.SearchResults = Utils.GetLinesEx(streamReader, result.Matches, engine.LinesBefore, engine.LinesAfter);
+                            }
                         }
                     }
                     else

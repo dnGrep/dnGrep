@@ -754,7 +754,7 @@ namespace dnGREP.Common
             }
         }
 
-        private static bool UseBinaryStrings(SearchType searchType)
+        internal static bool UseBinaryStrings(SearchType searchType)
         {
             return searchType != SearchType.Hex &&
                 GrepSettings.Instance.Get<bool>(GrepSettings.Key.ExtractBinaryStrings);
