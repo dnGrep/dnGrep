@@ -80,6 +80,12 @@ namespace dnGREP.Engines
         public int? CodePage { get; init; }
 
         /// <summary>
+        /// Read the string table and message table resources of exe and dll files, which gives exact string
+        /// boundaries. Needs a seekable stream positioned at the start of the file. Default true.
+        /// </summary>
+        public bool ReadPeResources { get; init; } = true;
+
+        /// <summary>
         /// Number of bytes read from the stream at a time. Default 1 MB.
         /// </summary>
         public int ChunkSize { get; init; } = 1 << 20;
@@ -101,6 +107,7 @@ namespace dnGREP.Engines
         private readonly int maxLength;
         private readonly int chunkSize;
         private readonly bool includeUtf16;
+        private readonly bool readPeResources;
         private readonly char[]? codePageTable;
 
         public BinaryStringExtractor() : this(new BinaryStringExtractorOptions())
@@ -116,6 +123,7 @@ namespace dnGREP.Engines
             maxLength = Math.Max(options.MaxLength, minNonLatinLength * 2);
             chunkSize = Math.Max(options.ChunkSize, 16);
             includeUtf16 = options.IncludeUtf16;
+            readPeResources = options.ReadPeResources;
 
             if (options.CodePage.HasValue)
             {
@@ -131,6 +139,15 @@ namespace dnGREP.Engines
         {
             ArgumentNullException.ThrowIfNull(stream);
 
+            PeResourceStrings? resources = readPeResources ?
+                PeResourceReader.TryRead(stream, minLength, maxLength, pauseCancelToken) : null;
+
+            IEnumerable<ExtractedString> scanned = Scan(stream, pauseCancelToken);
+            return resources == null ? scanned : resources.Merge(scanned);
+        }
+
+        private IEnumerable<ExtractedString> Scan(Stream stream, PauseCancelToken pauseCancelToken)
+        {
             long baseOffset = stream.CanSeek ? stream.Position : 0;
             byte[] buffer = new byte[chunkSize];
             int carryLength = 0;
@@ -173,7 +190,18 @@ namespace dnGREP.Engines
         public List<ExtractedString> Extract(ReadOnlySpan<byte> data)
         {
             byte[] buffer = data.ToArray();
-            return ProcessWindow(buffer, buffer.Length, 0, true, new ScanState(0), out _);
+            List<ExtractedString> scanned = ProcessWindow(buffer, buffer.Length, 0, true, new ScanState(0), out _);
+
+            if (readPeResources && buffer.Length >= 0x40 && buffer[0] == 'M' && buffer[1] == 'Z')
+            {
+                using MemoryStream stream = new(buffer, false);
+                PeResourceStrings? resources = PeResourceReader.TryRead(stream, minLength, maxLength);
+                if (resources != null)
+                {
+                    return [.. resources.Merge(scanned)];
+                }
+            }
+            return scanned;
         }
 
         /// <summary>
@@ -764,13 +792,13 @@ namespace dnGREP.Engines
 
         private static bool IsTextAscii(byte b) => IsPrintableAsciiByte(b) || b == '\t' || b == '\n' || b == '\r';
 
-        private static bool IsTrimChar(char c) => c is ' ' or '\t' or '\r' or '\n';
+        internal static bool IsTrimChar(char c) => c is ' ' or '\t' or '\r' or '\n';
 
         /// <summary>
         /// Text characters are letters, marks, numbers, punctuation, symbols and spaces, plus tab, CR and LF.
         /// Other control characters, surrogates, private use, unassigned and the replacement character are binary.
         /// </summary>
-        private static bool IsTextRune(Rune rune)
+        internal static bool IsTextRune(Rune rune)
         {
             int v = rune.Value;
             if (v < 0x80)

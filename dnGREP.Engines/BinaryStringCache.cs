@@ -54,7 +54,7 @@ namespace dnGREP.Engines
         private const int Magic = 0x53424744; // "DGBS"
         private const int FormatVersion = 1;
         // increment when a change to the extractor changes the strings it finds
-        private const int ExtractorVersion = 3;
+        private const int ExtractorVersion = 4;
         private const int RecordSize = sizeof(long) + sizeof(byte);
         private const string IndexExtension = ".idx";
         private const string LineEnd = "\r\n";
@@ -238,7 +238,7 @@ namespace dnGREP.Engines
         private static string GetSettingsKey(BinaryStringExtractorOptions options)
         {
             return string.Create(CultureInfo.InvariantCulture,
-                $"v{ExtractorVersion};min={options.MinLength};minNonLatin={options.MinNonLatinLength};max={options.MaxLength};utf16={options.IncludeUtf16};cp={options.CodePage?.ToString(CultureInfo.InvariantCulture) ?? "-"}");
+                $"v{ExtractorVersion};min={options.MinLength};minNonLatin={options.MinNonLatinLength};max={options.MaxLength};utf16={options.IncludeUtf16};pe={options.ReadPeResources};cp={options.CodePage?.ToString(CultureInfo.InvariantCulture) ?? "-"}");
         }
 
         private static void TryDelete(string path)
