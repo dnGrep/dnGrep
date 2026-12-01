@@ -4114,6 +4114,26 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
     <value>Ignore control characters when detecting binary files</value>
     <comment>Options dialog, search option checkbox label</comment>
   </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>Search for text strings in binary files, detecting the encoding automatically</value>
+    <comment>Options dialog, search option checkbox label</comment>
+  </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>Include UTF-16 strings</value>
+    <comment>Options dialog, search option checkbox label, UTF-16 is an encoding name</comment>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>ANSI code page for binary file strings</value>
+    <comment>Options dialog, search option combo box label, single-byte encoding used to find text strings in binary files</comment>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>None (UTF-8 and UTF-16 only)</value>
+    <comment>Options dialog, combo box item meaning no ANSI code page is used, UTF-8 and UTF-16 are encoding names</comment>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>Minimum string length in characters</value>
+    <comment>Options dialog, search option text box label, minimum length of text strings extracted from binary files</comment>
+  </data>
   <data name="ReportSummary_NotGlobal" xml:space="preserve">
     <value>Not global</value>
     <comment>Report search options summary</comment>

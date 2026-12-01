@@ -317,6 +317,41 @@ namespace dnGREP.Engines
             return engine;
         }
 
+        /// <summary>
+        /// Creates an engine that searches the text strings found in a binary file. The engine is not pooled,
+        /// so do not return it to the pool.
+        /// </summary>
+        public static IGrepEngine CreateBinaryStringsEngine(GrepEngineInitParams param, FileFilter filter)
+        {
+            GrepEngineBinaryStrings engine = new(new BinaryStringExtractorOptions
+            {
+                MinLength = Math.Clamp(GrepSettings.Instance.Get<int>(GrepSettings.Key.BinaryStringMinLength), 3, 100),
+                IncludeUtf16 = GrepSettings.Instance.Get<bool>(GrepSettings.Key.BinaryStringIncludeUtf16),
+                CodePage = GetBinaryStringCodePage(),
+            });
+            engine.Initialize(param, filter, PasswordService);
+            return engine;
+        }
+
+        private static int? GetBinaryStringCodePage()
+        {
+            int codePage = GrepSettings.Instance.Get<int>(GrepSettings.Key.BinaryStringCodePage);
+            if (codePage <= 0)
+                return null;
+
+            try
+            {
+                Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+                // only ASCII-compatible single-byte encodings can be scanned for strings
+                return BinaryStringExtractor.IsSupportedCodePage(Encoding.GetEncoding(codePage)) ? codePage : null;
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException)
+            {
+                logger.Warn(ex, "Binary string code page {0} is not available", codePage);
+                return null;
+            }
+        }
+
         private static GrepEngineHex GetHexEngine(GrepEngineInitParams param, FileFilter filter)
         {
             var engine = new GrepEngineHex();
@@ -343,6 +378,10 @@ namespace dnGREP.Engines
 
         public static void ReturnToPool(string fileName, IGrepEngine engine)
         {
+            // binary string engines are created per file and must not share a pool key with the plain text engine
+            if (engine is GrepEngineBinaryStrings)
+                return;
+
             lock (lockObj)
             {
                 string fileExtension = Path.GetExtension(fileName).ToLower().TrimStart('.');

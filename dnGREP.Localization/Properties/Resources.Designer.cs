@@ -5994,6 +5994,51 @@ namespace dnGREP.Localization.Properties {
                 return ResourceManager.GetString("Options_IgnoreControlCharactersWhenDetectingBinaryFiles", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Search for text strings in binary files, detecting the encoding automatically.
+        /// </summary>
+        public static string Options_SearchTextStringsInBinaryFiles {
+            get {
+                return ResourceManager.GetString("Options_SearchTextStringsInBinaryFiles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Include UTF-16 strings.
+        /// </summary>
+        public static string Options_IncludeUtf16StringsInBinaryFiles {
+            get {
+                return ResourceManager.GetString("Options_IncludeUtf16StringsInBinaryFiles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ANSI code page for binary file strings.
+        /// </summary>
+        public static string Options_BinaryStringCodePage {
+            get {
+                return ResourceManager.GetString("Options_BinaryStringCodePage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to None (UTF-8 and UTF-16 only).
+        /// </summary>
+        public static string Options_BinaryStringCodePageNone {
+            get {
+                return ResourceManager.GetString("Options_BinaryStringCodePageNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum string length in characters.
+        /// </summary>
+        public static string Options_MinimumBinaryStringLength {
+            get {
+                return ResourceManager.GetString("Options_MinimumBinaryStringLength", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to in options expander.

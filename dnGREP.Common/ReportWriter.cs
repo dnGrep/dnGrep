@@ -207,6 +207,7 @@ namespace dnGREP.Common
                             }
 
                             var formattedLineNumber = line.LineNumber == -1 ? string.Empty :
+                                line.HasByteOffset ? line.FormattedByteOffset :
                                 line.IsHexFile ? string.Format("{0:X8}", (line.LineNumber - 1) * hexLineSize) :
                                 line.LineNumber.ToString().PadLeft(6, ' ');
 
@@ -243,6 +244,7 @@ namespace dnGREP.Common
                         if (options.IncludeFileInformation)
                         {
                             var formattedLineNumber = line.LineNumber == -1 ? string.Empty :
+                                line.HasByteOffset ? line.FormattedByteOffset :
                                 line.IsHexFile ? string.Format("{0:X8}", (line.LineNumber - 1) * options.HexLineSize) :
                                 line.LineNumber.ToString().PadLeft(6, ' ');
 
@@ -299,6 +301,7 @@ namespace dnGREP.Common
                             if (options.IncludeFileInformation && firstOne)
                             {
                                 var formattedLineNumber = line.LineNumber == -1 ? string.Empty :
+                                    line.HasByteOffset ? line.FormattedByteOffset :
                                     line.IsHexFile ? string.Format("{0:X8}", (line.LineNumber - 1) * options.HexLineSize) :
                                     line.LineNumber.ToString().PadLeft(6, ' ');
 
@@ -414,6 +417,7 @@ namespace dnGREP.Common
                                 if (options.IncludeFileInformation && firstOne)
                                 {
                                     var formattedLineNumber = line.LineNumber == -1 ? string.Empty :
+                                        line.HasByteOffset ? line.FormattedByteOffset :
                                         line.IsHexFile ? string.Format("{0:X8}", (line.LineNumber - 1) * options.HexLineSize) :
                                         line.LineNumber.ToString().PadLeft(6, ' ');
 

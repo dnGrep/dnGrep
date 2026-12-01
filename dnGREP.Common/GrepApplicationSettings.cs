@@ -34,6 +34,14 @@ namespace dnGREP.Common
             [DefaultValue(false)]
             public const string ExcludeIsBinaryControlCharacterTest = "ExcludeIsBinaryControlCharacterTest";
             [DefaultValue(true)]
+            public const string ExtractBinaryStrings = "ExtractBinaryStrings";
+            [DefaultValue(5)]
+            public const string BinaryStringMinLength = "BinaryStringMinLength";
+            [DefaultValue(true)]
+            public const string BinaryStringIncludeUtf16 = "BinaryStringIncludeUtf16";
+            [DefaultValue(-1)]
+            public const string BinaryStringCodePage = "BinaryStringCodePage";
+            [DefaultValue(true)]
             public const string IncludeArchive = "IncludeArchive";
             [DefaultValue(true)]
             public const string IncludeSubfolder = "IncludeSubfolder";

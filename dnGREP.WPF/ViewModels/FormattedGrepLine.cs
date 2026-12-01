@@ -41,7 +41,11 @@ namespace dnGREP.WPF
 
             LineNumberAlignment = TranslationSource.Instance.CurrentCulture.TextInfo.IsRightToLeft ? TextAlignment.Left : TextAlignment.Right;
 
-            if (pdfNumberStyle == PdfNumberType.PageNumber && line.PageNumber > -1)
+            if (line.HasByteOffset)
+            {
+                FormattedLineNumber = line.FormattedByteOffset;
+            }
+            else if (pdfNumberStyle == PdfNumberType.PageNumber && line.PageNumber > -1)
             {
                 FormattedLineNumber = line.PageNumber.ToString();
             }

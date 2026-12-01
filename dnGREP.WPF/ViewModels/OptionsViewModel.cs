@@ -81,6 +81,17 @@ namespace dnGREP.WPF
 
             HexLengthOptions = [8, 16, 32, 64, 128];
 
+            System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+            BinaryStringCodePages =
+            [
+                new(Resources.Options_BinaryStringCodePageNone, -1),
+                .. System.Text.Encoding.GetEncodings()
+                    .Select(ei => ei.GetEncoding())
+                    .Where(BinaryStringExtractor.IsSupportedCodePage)
+                    .Select(e => new KeyValuePair<string, int>(e.EncodingName, e.CodePage))
+                    .OrderBy(kv => kv.Key, StringComparer.CurrentCulture),
+            ];
+
             hasWindowsThemes = AppTheme.HasWindowsThemes;
             WeakEventManager<AppTheme, System.EventArgs>.AddHandler(
                 AppTheme.Instance,
@@ -174,6 +185,8 @@ namespace dnGREP.WPF
         public KeyValuePair<string, ConfigurationTemplate?>[] CompareApplicationTemplates { get; }
 
         public List<int> HexLengthOptions { get; }
+
+        public List<KeyValuePair<string, int>> BinaryStringCodePages { get; }
 
         public ObservableCollection<PluginViewModel> Plugins { get; } = [];
 
@@ -516,6 +529,18 @@ namespace dnGREP.WPF
         [ObservableProperty]
         private bool excludeIsBinaryControlCharacterTest;
 
+        [ObservableProperty]
+        private bool extractBinaryStrings;
+
+        [ObservableProperty]
+        private int binaryStringMinLength = 5;
+
+        [ObservableProperty]
+        private bool binaryStringIncludeUtf16;
+
+        [ObservableProperty]
+        private int binaryStringCodePage = -1;
+
         public int MaxDegreeOfParallelism
         {
             get
@@ -837,6 +862,10 @@ namespace dnGREP.WPF
                 MaximizeResultsTreeOnSearch != Settings.Get<bool>(GrepSettings.Key.MaximizeResultsTreeOnSearch) ||
                 AutoCompleteEnabled != Settings.Get<bool>(GrepSettings.Key.AutoCompleteEnabled) ||
                 ExcludeIsBinaryControlCharacterTest != Settings.Get<bool>(GrepSettings.Key.ExcludeIsBinaryControlCharacterTest) ||
+                ExtractBinaryStrings != Settings.Get<bool>(GrepSettings.Key.ExtractBinaryStrings) ||
+                BinaryStringMinLength != Settings.Get<int>(GrepSettings.Key.BinaryStringMinLength) ||
+                BinaryStringIncludeUtf16 != Settings.Get<bool>(GrepSettings.Key.BinaryStringIncludeUtf16) ||
+                BinaryStringCodePage != Settings.Get<int>(GrepSettings.Key.BinaryStringCodePage) ||
                 MaxDegreeOfParallelism != Settings.Get<int>(GrepSettings.Key.MaxDegreeOfParallelism) ||
                 SearchMemoryUnlimited != !Settings.Get<bool>(GrepSettings.Key.LimitSearchMemory) ||
                 SearchMemoryBudgetPercent != Settings.Get<int>(GrepSettings.Key.SearchMemoryBudgetPercent) ||
@@ -1191,6 +1220,10 @@ namespace dnGREP.WPF
             MaximizeResultsTreeOnSearch = Settings.Get<bool>(GrepSettings.Key.MaximizeResultsTreeOnSearch);
             AutoCompleteEnabled = Settings.Get<bool>(GrepSettings.Key.AutoCompleteEnabled);
             ExcludeIsBinaryControlCharacterTest = Settings.Get<bool>(GrepSettings.Key.ExcludeIsBinaryControlCharacterTest);
+            ExtractBinaryStrings = Settings.Get<bool>(GrepSettings.Key.ExtractBinaryStrings);
+            BinaryStringMinLength = Settings.Get<int>(GrepSettings.Key.BinaryStringMinLength);
+            BinaryStringIncludeUtf16 = Settings.Get<bool>(GrepSettings.Key.BinaryStringIncludeUtf16);
+            BinaryStringCodePage = Settings.Get<int>(GrepSettings.Key.BinaryStringCodePage);
             MaxDegreeOfParallelism = Settings.Get<int>(GrepSettings.Key.MaxDegreeOfParallelism);
             SearchMemoryUnlimited = !Settings.Get<bool>(GrepSettings.Key.LimitSearchMemory);
             int memoryPercent = Settings.Get<int>(GrepSettings.Key.SearchMemoryBudgetPercent);
@@ -1410,6 +1443,10 @@ namespace dnGREP.WPF
             Settings.Set(GrepSettings.Key.MaximizeResultsTreeOnSearch, MaximizeResultsTreeOnSearch);
             Settings.Set(GrepSettings.Key.AutoCompleteEnabled, AutoCompleteEnabled);
             Settings.Set(GrepSettings.Key.ExcludeIsBinaryControlCharacterTest, ExcludeIsBinaryControlCharacterTest);
+            Settings.Set(GrepSettings.Key.ExtractBinaryStrings, ExtractBinaryStrings);
+            Settings.Set(GrepSettings.Key.BinaryStringMinLength, BinaryStringMinLength);
+            Settings.Set(GrepSettings.Key.BinaryStringIncludeUtf16, BinaryStringIncludeUtf16);
+            Settings.Set(GrepSettings.Key.BinaryStringCodePage, BinaryStringCodePage);
             Settings.Set(GrepSettings.Key.MaxDegreeOfParallelism, MaxDegreeOfParallelism);
             Settings.Set(GrepSettings.Key.LimitSearchMemory, !SearchMemoryUnlimited);
             Settings.Set(GrepSettings.Key.SearchMemoryBudgetPercent, SearchMemoryBudgetPercent);
