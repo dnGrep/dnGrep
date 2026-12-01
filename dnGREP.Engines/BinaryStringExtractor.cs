@@ -80,8 +80,9 @@ namespace dnGREP.Engines
         public int? CodePage { get; init; }
 
         /// <summary>
-        /// Read the string table and message table resources of exe and dll files, which gives exact string
-        /// boundaries. Needs a seekable stream positioned at the start of the file. Default true.
+        /// Read the string table and message table resources of exe and dll files, and the resources and string
+        /// literals of .NET assemblies, which gives exact string boundaries. Needs a seekable stream positioned at
+        /// the start of the file. Default true.
         /// </summary>
         public bool ReadPeResources { get; init; } = true;
 

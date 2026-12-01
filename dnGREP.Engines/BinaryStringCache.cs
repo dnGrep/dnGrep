@@ -54,7 +54,7 @@ namespace dnGREP.Engines
         private const int Magic = 0x53424744; // "DGBS"
         private const int FormatVersion = 1;
         // increment when a change to the extractor changes the strings it finds
-        private const int ExtractorVersion = 4;
+        private const int ExtractorVersion = 5;
         private const int RecordSize = sizeof(long) + sizeof(byte);
         private const string IndexExtension = ".idx";
         private const string LineEnd = "\r\n";

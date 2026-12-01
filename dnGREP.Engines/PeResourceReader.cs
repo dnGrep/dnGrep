@@ -65,9 +65,10 @@ namespace dnGREP.Engines
     }
 
     /// <summary>
-    /// Reads the string table (RT_STRING) and message table (RT_MESSAGETABLE) resources of a PE file.
-    /// These hold the user visible text of most Windows programs, and unlike a scan for strings, the
-    /// resource structure gives the exact start and end of every string, including strings that contain
+    /// Reads the text with a known structure from a PE file: the string table (RT_STRING) and message table
+    /// (RT_MESSAGETABLE) resources of Windows programs, and the embedded .resources and the string literals
+    /// of .NET assemblies. These hold the user visible text of most programs, and unlike a scan for strings, the
+    /// structure gives the exact start and end of every string, including strings that contain
     /// line breaks.
     /// </summary>
     /// <remarks>
@@ -75,6 +76,8 @@ namespace dnGREP.Engines
     /// </remarks>
     internal sealed class PeResourceReader
     {
+        private const int ResourceDirectory = 2;
+        private const int ClrDirectory = 14;
         private const int RtString = 6;
         private const int RtMessageTable = 11;
         private const uint DirectoryFlag = 0x80000000;
@@ -86,6 +89,12 @@ namespace dnGREP.Engines
         private const long MaxTotalBytes = 64L * 1024 * 1024;
         private const int MaxMessageBlocks = 4096;
         private const int MaxMessagesPerBlock = 65536;
+        private const int MaxManagedBlobs = 4096;
+        private const int MaxManagedEntries = 500000;
+        private const int MaxResourceTypes = 10000;
+        private const int MaxResourceHeaderBytes = 16 * 1024 * 1024;
+        private const int MaxHeapBytes = 32 * 1024 * 1024;
+        private const int MaxMetadataStreams = 32;
 
         private readonly Stream stream;
         private readonly long length;
@@ -181,17 +190,14 @@ namespace dnGREP.Engines
                 _ => -1,
             };
 
-            // the resource table is the third data directory
-            const int ResourceDirectory = 2;
-            int entry = directories + ResourceDirectory * 8;
-            if (directories < 0 || optional.Length < entry + 8 ||
-                BinaryPrimitives.ReadUInt32LittleEndian(optional.AsSpan(directories - 4)) <= ResourceDirectory)
+            if (directories < 0)
             {
                 return null;
             }
 
-            uint resourceRva = BinaryPrimitives.ReadUInt32LittleEndian(optional.AsSpan(entry));
-            if (resourceRva == 0)
+            uint resourceRva = GetDirectoryRva(optional, directories, ResourceDirectory);
+            uint clrRva = GetDirectoryRva(optional, directories, ClrDirectory);
+            if (resourceRva == 0 && clrRva == 0)
             {
                 return null;
             }
@@ -212,12 +218,15 @@ namespace dnGREP.Engines
                     RawSize: BinaryPrimitives.ReadUInt32LittleEndian(s[16..])));
             }
 
-            if (!TryGetFileOffset(resourceRva, out resourceOffset))
+            if (resourceRva != 0 && TryGetFileOffset(resourceRva, out resourceOffset))
             {
-                return null;
+                WalkDirectory(resourceOffset, 0, 0);
             }
 
-            WalkDirectory(resourceOffset, 0, 0);
+            if (clrRva != 0 && TryGetFileOffset(clrRva, out long clrOffset))
+            {
+                ReadManagedAssembly(clrOffset);
+            }
 
             if (strings.Count == 0)
             {
@@ -236,6 +245,19 @@ namespace dnGREP.Engines
                 }
             }
             return new PeResourceStrings(unique);
+        }
+
+        /// <summary>Gets the RVA of a data directory, or 0 if the file does not have that directory.</summary>
+        private static uint GetDirectoryRva(byte[] optional, int directories, int index)
+        {
+            int entry = directories + index * 8;
+            if (optional.Length < entry + 8 ||
+                BinaryPrimitives.ReadUInt32LittleEndian(optional.AsSpan(directories - 4)) <= index)
+            {
+                return 0;
+            }
+
+            return BinaryPrimitives.ReadUInt32LittleEndian(optional.AsSpan(entry));
         }
 
         private bool ReadAt(long position, Span<byte> buffer)
@@ -424,6 +446,380 @@ namespace dnGREP.Engines
 
                     position += size;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Reads the text of a .NET assembly: the names and string values of the embedded .resources files,
+        /// and the string literals in the #US (user strings) metadata heap.
+        /// </summary>
+        /// <remarks>
+        /// Both have a length in front of each string, which a scan for strings reads as a stray character,
+        /// and the length of a UTF-16 string combines with the byte before it to form a valid character,
+        /// so the scan loses or adds characters at the ends of these strings.
+        /// </remarks>
+        private void ReadManagedAssembly(long clrOffset)
+        {
+            Span<byte> header = stackalloc byte[32];
+            if (!ReadAt(clrOffset, header) || BinaryPrimitives.ReadUInt32LittleEndian(header) < 32)
+            {
+                return;
+            }
+
+            // IMAGE_COR20_HEADER: MetaData at 8, Resources at 24
+            uint metadataRva = BinaryPrimitives.ReadUInt32LittleEndian(header[8..]);
+            uint resourcesRva = BinaryPrimitives.ReadUInt32LittleEndian(header[24..]);
+            uint resourcesSize = BinaryPrimitives.ReadUInt32LittleEndian(header[28..]);
+
+            if (resourcesRva != 0 && resourcesSize >= 8 && TryGetFileOffset(resourcesRva, out long resourcesOffset))
+            {
+                ReadManagedResources(resourcesOffset, Math.Min(resourcesSize, length - resourcesOffset));
+            }
+
+            if (metadataRva != 0 && TryGetFileOffset(metadataRva, out long metadataOffset))
+            {
+                ReadUserStringHeap(metadataOffset);
+            }
+        }
+
+        /// <summary>
+        /// The managed resources are a sequence of blobs, each a 32-bit length followed by the data and padded to
+        /// 8 bytes. Only blobs that are in the .resources format are read.
+        /// </summary>
+        private void ReadManagedResources(long start, long size)
+        {
+            long end = start + size;
+            long position = start;
+            Span<byte> prefix = stackalloc byte[4];
+
+            for (int blobs = 0; blobs < MaxManagedBlobs && position + 4 <= end; blobs++)
+            {
+                pauseCancelToken.WaitWhilePausedOrThrowIfCancellationRequested();
+
+                if (!ReadAt(position, prefix))
+                {
+                    return;
+                }
+
+                uint blobSize = BinaryPrimitives.ReadUInt32LittleEndian(prefix);
+                long blobStart = position + 4;
+                if (blobSize == 0 || blobStart + blobSize > end)
+                {
+                    return;
+                }
+
+                try
+                {
+                    ReadResourcesBlob(blobStart, blobSize);
+                }
+                catch (FormatException)
+                {
+                    // not a .resources file, or a damaged one
+                }
+
+                position = blobStart + blobSize;
+                position = start + ((position - start + 7) & ~7L);
+            }
+        }
+
+        /// <summary>
+        /// Reads a .resources file: a header, the table of type names, the hash and offset tables, the table of
+        /// names (each a length in bytes, the UTF-16 name and the offset of its value), then the values.
+        /// </summary>
+        private void ReadResourcesBlob(long blobStart, uint blobSize)
+        {
+            const uint ResourcesMagic = 0xBEEFCACE;
+
+            Span<byte> magic = stackalloc byte[4];
+            if (blobSize < 32 || !ReadAt(blobStart, magic) || BinaryPrimitives.ReadUInt32LittleEndian(magic) != ResourcesMagic)
+            {
+                return;
+            }
+
+            int headerBytes = (int)Math.Min(blobSize, MaxResourceHeaderBytes);
+            if (totalBytes + headerBytes > MaxTotalBytes)
+            {
+                return;
+            }
+            totalBytes += headerBytes;
+
+            byte[] data = new byte[headerBytes];
+            if (!ReadAt(blobStart, data))
+            {
+                return;
+            }
+
+            ByteCursor cursor = new(data, 4);
+            cursor.ReadInt32();                 // version of the header
+            cursor.Skip(cursor.ReadInt32());    // the reader and resource set type names
+            int version = cursor.ReadInt32();
+            int count = cursor.ReadInt32();
+            int typeCount = cursor.ReadInt32();
+            if (version is not (1 or 2) || count < 0 || count > MaxManagedEntries || typeCount < 0 || typeCount > MaxResourceTypes)
+            {
+                return;
+            }
+
+            List<string> typeNames = [];
+            for (int i = 0; i < typeCount; i++)
+            {
+                int nameLength = cursor.Read7BitInt();
+                int namePosition = cursor.Position;
+                cursor.Skip(nameLength);
+                typeNames.Add(Encoding.UTF8.GetString(data, namePosition, nameLength));
+            }
+
+            // the hash and offset tables start on an 8 byte boundary
+            cursor.Skip((8 - (cursor.Position & 7)) & 7);
+            cursor.Skip(count * 8L);
+            int dataSection = cursor.ReadInt32();
+            if (dataSection < 0 || dataSection > blobSize)
+            {
+                return;
+            }
+
+            long blobEnd = blobStart + blobSize;
+            for (int i = 0; i < count; i++)
+            {
+                if ((i & 0xFF) == 0)
+                {
+                    pauseCancelToken.WaitWhilePausedOrThrowIfCancellationRequested();
+                }
+
+                int nameBytes = cursor.Read7BitInt();
+                if ((nameBytes & 1) != 0)
+                {
+                    return;
+                }
+
+                int namePosition = cursor.Position;
+                cursor.Skip(nameBytes);
+                string name = Encoding.Unicode.GetString(data, namePosition, nameBytes);
+                int valueOffset = cursor.ReadInt32();
+
+                AddText(blobStart + namePosition, BinaryStringEncoding.Utf16LE, name);
+
+                if (valueOffset >= 0 && blobStart + dataSection + valueOffset < blobEnd)
+                {
+                    ReadResourceString(blobStart + dataSection + valueOffset, blobEnd, version, typeNames);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Reads the value of a resource if it is a string: a type, then a UTF-8 string with its length in bytes in front.
+        /// Other types of resource (images, streams, serialized objects) are not text and are skipped.
+        /// </summary>
+        private void ReadResourceString(long position, long blobEnd, int version, List<string> typeNames)
+        {
+            const int StringTypeCode = 1;
+
+            Span<byte> header = stackalloc byte[10];
+            int available = (int)Math.Min(header.Length, blobEnd - position);
+            if (available < 2 || !ReadAt(position, header[..available]))
+            {
+                return;
+            }
+
+            int offset = 0;
+            if (!TryRead7BitInt(header[..available], ref offset, out int type))
+            {
+                return;
+            }
+
+            bool isString = version == 2 ? type == StringTypeCode :
+                type >= 0 && type < typeNames.Count && typeNames[type].StartsWith("System.String", StringComparison.Ordinal);
+            if (!isString || !TryRead7BitInt(header[..available], ref offset, out int byteCount) ||
+                byteCount <= 0 || byteCount > MaxResourceBytes || position + offset + byteCount > blobEnd)
+            {
+                return;
+            }
+
+            byte[] bytes = new byte[byteCount];
+            if (!ReadAt(position + offset, bytes) || !Utf8.IsValid(bytes))
+            {
+                return;
+            }
+
+            AddText(position + offset, BinaryStringEncoding.Utf8, Encoding.UTF8.GetString(bytes));
+        }
+
+        /// <summary>
+        /// Finds the #US heap in the metadata, which holds the string literals of the code. Each is a compressed length
+        /// in bytes, the UTF-16 characters, and a final byte that is 1 if any character is not plain Latin text.
+        /// </summary>
+        private void ReadUserStringHeap(long metadataOffset)
+        {
+            const uint MetadataSignature = 0x424A5342;
+            const int NameBufferLength = 32;
+
+            Span<byte> root = stackalloc byte[16];
+            if (!ReadAt(metadataOffset, root) || BinaryPrimitives.ReadUInt32LittleEndian(root) != MetadataSignature)
+            {
+                return;
+            }
+
+            uint versionLength = BinaryPrimitives.ReadUInt32LittleEndian(root[12..]);
+            long position = metadataOffset + 16 + versionLength;
+            Span<byte> streamCount = stackalloc byte[4];
+            if (versionLength > 1024 || !ReadAt(position, streamCount))
+            {
+                return;
+            }
+
+            int streams = BinaryPrimitives.ReadUInt16LittleEndian(streamCount[2..]);
+            position += 4;
+
+            Span<byte> entry = stackalloc byte[8 + NameBufferLength];
+            for (int i = 0; i < streams && i < MaxMetadataStreams; i++)
+            {
+                int available = (int)Math.Min(entry.Length, length - position);
+                if (available < 9 || !ReadAt(position, entry[..available]))
+                {
+                    return;
+                }
+
+                // the name is null terminated and padded to a multiple of 4 bytes
+                ReadOnlySpan<byte> nameBytes = entry[8..available];
+                int nameLength = nameBytes.IndexOf((byte)0);
+                if (nameLength < 0)
+                {
+                    return;
+                }
+
+                if (nameBytes[..nameLength].SequenceEqual("#US"u8))
+                {
+                    uint heapOffset = BinaryPrimitives.ReadUInt32LittleEndian(entry);
+                    uint heapSize = BinaryPrimitives.ReadUInt32LittleEndian(entry[4..]);
+                    ParseUserStringHeap(metadataOffset + heapOffset, heapSize);
+                    return;
+                }
+
+                position += 8 + ((nameLength + 4) & ~3);
+            }
+        }
+
+        private void ParseUserStringHeap(long heapStart, uint heapSize)
+        {
+            if (heapSize < 2 || heapSize > MaxHeapBytes || heapStart + heapSize > length || totalBytes + heapSize > MaxTotalBytes)
+            {
+                return;
+            }
+            totalBytes += heapSize;
+
+            byte[] heap = new byte[heapSize];
+            if (!ReadAt(heapStart, heap))
+            {
+                return;
+            }
+
+            // the first entry is the empty string
+            int position = 1;
+            int entries = 0;
+            while (position < heap.Length)
+            {
+                if ((++entries & 0xFFF) == 0)
+                {
+                    pauseCancelToken.WaitWhilePausedOrThrowIfCancellationRequested();
+                }
+
+                int first = heap[position];
+                int size;
+                if ((first & 0x80) == 0)
+                {
+                    size = first;
+                    position += 1;
+                }
+                else if ((first & 0xC0) == 0x80 && position + 2 <= heap.Length)
+                {
+                    size = ((first & 0x3F) << 8) | heap[position + 1];
+                    position += 2;
+                }
+                else if ((first & 0xE0) == 0xC0 && position + 4 <= heap.Length)
+                {
+                    size = ((first & 0x1F) << 24) | (heap[position + 1] << 16) | (heap[position + 2] << 8) | heap[position + 3];
+                    position += 4;
+                }
+                else
+                {
+                    return;
+                }
+
+                if (size == 0)
+                {
+                    continue;
+                }
+                if (position + size > heap.Length)
+                {
+                    return;
+                }
+
+                int charBytes = (size - 1) & ~1;
+                if (charBytes >= 2 * minLength)
+                {
+                    AddText(heapStart + position, BinaryStringEncoding.Utf16LE, Encoding.Unicode.GetString(heap, position, charBytes));
+                }
+                position += size;
+            }
+        }
+
+        private static bool TryRead7BitInt(ReadOnlySpan<byte> data, ref int position, out int value)
+        {
+            value = 0;
+            for (int shift = 0; shift < 35; shift += 7)
+            {
+                if (position >= data.Length)
+                {
+                    return false;
+                }
+
+                byte b = data[position++];
+                value |= (b & 0x7F) << shift;
+                if ((b & 0x80) == 0)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>A position in a byte array that throws <see cref="FormatException"/> instead of reading past the end.</summary>
+        private sealed class ByteCursor(byte[] data, int position)
+        {
+            public int Position { get; private set; } = position;
+
+            public int ReadInt32()
+            {
+                if (data.Length - Position < 4)
+                {
+                    throw new FormatException();
+                }
+
+                int value = BinaryPrimitives.ReadInt32LittleEndian(data.AsSpan(Position));
+                Position += 4;
+                return value;
+            }
+
+            public int Read7BitInt()
+            {
+                int next = Position;
+                if (!TryRead7BitInt(data, ref next, out int value) || value < 0)
+                {
+                    throw new FormatException();
+                }
+
+                Position = next;
+                return value;
+            }
+
+            public void Skip(long count)
+            {
+                if (count < 0 || count > data.Length - Position)
+                {
+                    throw new FormatException();
+                }
+
+                Position += (int)count;
             }
         }
 
