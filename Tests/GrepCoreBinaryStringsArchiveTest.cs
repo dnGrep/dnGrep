@@ -93,7 +93,7 @@ namespace Tests
 
             GrepSearchResult result = Dll(Search("needle"));
 
-            GrepLine line = Assert.Single(result.SearchResults.Where(l => !l.IsContext));
+            GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
             Assert.True(line.HasByteOffset);
             Assert.Equal(needleOffset, line.ByteOffset);
             Assert.Contains(ArchiveDirectory.ArchiveSeparator, result.FileNameDisplayed, StringComparison.Ordinal);
@@ -107,7 +107,7 @@ namespace Tests
 
             GrepSearchResult result = Dll(Search("haystack"));
 
-            GrepLine line = Assert.Single(result.SearchResults.Where(l => !l.IsContext));
+            GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
             Assert.Equal(utf16Offset, line.ByteOffset);
         }
 
@@ -154,7 +154,7 @@ namespace Tests
             for (int i = 0; i < 3; i++)
             {
                 GrepSearchResult result = Dll(Search("needle"));
-                GrepLine line = Assert.Single(result.SearchResults.Where(l => !l.IsContext));
+                GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
                 Assert.Equal(needleOffset, line.ByteOffset);
             }
         }

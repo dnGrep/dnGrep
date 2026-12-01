@@ -72,7 +72,7 @@ namespace Tests
 
             GrepSearchResult result = Assert.Single(Search("needle"));
 
-            GrepLine line = Assert.Single(result.SearchResults.Where(l => !l.IsContext));
+            GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
             Assert.True(line.HasByteOffset);
             Assert.Equal(needleOffset, line.ByteOffset);
             Assert.Equal(binaryPath, result.FileNameReal);
@@ -85,7 +85,7 @@ namespace Tests
 
             GrepSearchResult result = Assert.Single(Search("haystack"));
 
-            GrepLine line = Assert.Single(result.SearchResults.Where(l => !l.IsContext));
+            GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
             Assert.Equal(utf16Offset, line.ByteOffset);
         }
 
@@ -167,7 +167,7 @@ namespace Tests
             var results = core.Search([path], SearchType.PlainText, "строка", GrepSearchOption.Global, -1);
 
             GrepSearchResult result = Assert.Single(results);
-            GrepLine line = Assert.Single(result.SearchResults.Where(l => !l.IsContext));
+            GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
             Assert.Equal(32, line.ByteOffset);
         }
 
@@ -195,7 +195,7 @@ namespace Tests
             var results = core.Search([textPath], SearchType.PlainText, "needle", GrepSearchOption.Global, -1);
 
             GrepSearchResult result = Assert.Single(results);
-            GrepLine line = Assert.Single(result.SearchResults.Where(l => !l.IsContext));
+            GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
             Assert.False(line.HasByteOffset);
             Assert.Equal(2, line.LineNumber);
         }
