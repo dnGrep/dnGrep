@@ -326,6 +326,7 @@ namespace dnGREP.Engines
             GrepEngineBinaryStrings engine = new(new BinaryStringExtractorOptions
             {
                 MinLength = Math.Clamp(GrepSettings.Instance.Get<int>(GrepSettings.Key.BinaryStringMinLength), 3, 100),
+                MinNonLatinLength = Math.Clamp(GrepSettings.Instance.Get<int>(GrepSettings.Key.BinaryStringMinNonLatinLength), 3, 100),
                 IncludeUtf16 = GrepSettings.Instance.Get<bool>(GrepSettings.Key.BinaryStringIncludeUtf16),
                 CodePage = GetBinaryStringCodePage(),
             });

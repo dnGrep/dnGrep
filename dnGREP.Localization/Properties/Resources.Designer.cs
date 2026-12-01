@@ -6039,6 +6039,24 @@ namespace dnGREP.Localization.Properties {
                 return ResourceManager.GetString("Options_MinimumBinaryStringLength", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum length of non-Latin strings in characters.
+        /// </summary>
+        public static string Options_MinimumBinaryStringNonLatinLength {
+            get {
+                return ResourceManager.GetString("Options_MinimumBinaryStringNonLatinLength", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset.
+        /// </summary>
+        public static string Options_BinaryStringReset {
+            get {
+                return ResourceManager.GetString("Options_BinaryStringReset", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to in options expander.

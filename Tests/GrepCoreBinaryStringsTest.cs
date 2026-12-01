@@ -17,6 +17,7 @@ namespace Tests
         private readonly string cacheFolder;
         private readonly bool originalExtract;
         private readonly int originalCodePage;
+        private readonly int originalMinNonLatin;
         private readonly long needleOffset;
         private readonly long utf16Offset;
 
@@ -28,6 +29,7 @@ namespace Tests
             cacheFolder = Path.Combine(Utils.GetCacheFolder(), "dnGREP-BinaryStrings");
             originalExtract = GrepSettings.Instance.Get<bool>(GrepSettings.Key.ExtractBinaryStrings);
             originalCodePage = GrepSettings.Instance.Get<int>(GrepSettings.Key.BinaryStringCodePage);
+            originalMinNonLatin = GrepSettings.Instance.Get<int>(GrepSettings.Key.BinaryStringMinNonLatinLength);
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
             using MemoryStream ms = new();
@@ -45,6 +47,7 @@ namespace Tests
         {
             GrepSettings.Instance.Set(GrepSettings.Key.ExtractBinaryStrings, originalExtract);
             GrepSettings.Instance.Set(GrepSettings.Key.BinaryStringCodePage, originalCodePage);
+            GrepSettings.Instance.Set(GrepSettings.Key.BinaryStringMinNonLatinLength, originalMinNonLatin);
 
             if (Directory.Exists(folder))
             {
@@ -154,6 +157,22 @@ namespace Tests
             ms.Write(new byte[16]);
             File.WriteAllBytes(path, ms.ToArray());
             return path;
+        }
+
+        [Fact]
+        public void ShortNonLatinStringsNeedTheConfiguredMinimumLength()
+        {
+            GrepSettings.Instance.Set(GrepSettings.Key.ExtractBinaryStrings, true);
+            GrepSettings.Instance.Set(GrepSettings.Key.BinaryStringCodePage, 1251);
+            string path = WriteCp1251File("Привет мир");
+            GrepCore core = new();
+
+            GrepSettings.Instance.Set(GrepSettings.Key.BinaryStringMinNonLatinLength, 20);
+            Assert.DoesNotContain(core.Search([path], SearchType.PlainText, "Привет", GrepSearchOption.Global, -1), r => r.IsSuccess);
+
+            GrepSettings.Instance.Set(GrepSettings.Key.BinaryStringMinNonLatinLength, 8);
+            var results = core.Search([path], SearchType.PlainText, "Привет", GrepSearchOption.Global, -1);
+            Assert.Single(results, r => r.IsSuccess);
         }
 
         [Fact]

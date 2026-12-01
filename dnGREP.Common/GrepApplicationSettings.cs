@@ -37,6 +37,8 @@ namespace dnGREP.Common
             public const string ExtractBinaryStrings = "ExtractBinaryStrings";
             [DefaultValue(5)]
             public const string BinaryStringMinLength = "BinaryStringMinLength";
+            [DefaultValue(10)]
+            public const string BinaryStringMinNonLatinLength = "BinaryStringMinNonLatinLength";
             [DefaultValue(true)]
             public const string BinaryStringIncludeUtf16 = "BinaryStringIncludeUtf16";
             [DefaultValue(-1)]

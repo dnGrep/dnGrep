@@ -4134,6 +4134,14 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
     <value>Minimum string length in characters</value>
     <comment>Options dialog, search option text box label, minimum length of text strings extracted from binary files</comment>
   </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>Minimum length of non-Latin strings in characters</value>
+    <comment>Options dialog, search option text box label, minimum length of text strings in non-Latin scripts such as Cyrillic, Greek or CJK extracted from binary files</comment>
+  </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Reset</value>
+    <comment>Options dialog, button label that resets the binary file string search options to their defaults</comment>
+  </data>
   <data name="ReportSummary_NotGlobal" xml:space="preserve">
     <value>Not global</value>
     <comment>Report search options summary</comment>

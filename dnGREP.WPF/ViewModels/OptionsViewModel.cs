@@ -533,7 +533,10 @@ namespace dnGREP.WPF
         private bool extractBinaryStrings;
 
         [ObservableProperty]
-        private int binaryStringMinLength = 5;
+        private int binaryStringMinLength = defaultBinaryStringMinLength;
+
+        [ObservableProperty]
+        private int binaryStringMinNonLatinLength = defaultBinaryStringMinNonLatinLength;
 
         [ObservableProperty]
         private bool binaryStringIncludeUtf16;
@@ -864,6 +867,7 @@ namespace dnGREP.WPF
                 ExcludeIsBinaryControlCharacterTest != Settings.Get<bool>(GrepSettings.Key.ExcludeIsBinaryControlCharacterTest) ||
                 ExtractBinaryStrings != Settings.Get<bool>(GrepSettings.Key.ExtractBinaryStrings) ||
                 BinaryStringMinLength != Settings.Get<int>(GrepSettings.Key.BinaryStringMinLength) ||
+                BinaryStringMinNonLatinLength != Settings.Get<int>(GrepSettings.Key.BinaryStringMinNonLatinLength) ||
                 BinaryStringIncludeUtf16 != Settings.Get<bool>(GrepSettings.Key.BinaryStringIncludeUtf16) ||
                 BinaryStringCodePage != Settings.Get<int>(GrepSettings.Key.BinaryStringCodePage) ||
                 MaxDegreeOfParallelism != Settings.Get<int>(GrepSettings.Key.MaxDegreeOfParallelism) ||
@@ -989,6 +993,25 @@ namespace dnGREP.WPF
             q => !PdfToTextOptions.Equals(defaultPdfToText, StringComparison.Ordinal));
 
         private const string defaultPdfToText = "-layout -enc UTF-8 -bom";
+
+        private const int defaultBinaryStringMinLength = 5;
+        private const int defaultBinaryStringMinNonLatinLength = 10;
+        private const bool defaultBinaryStringIncludeUtf16 = true;
+        private const int defaultBinaryStringCodePage = -1;
+
+        private RelayCommand? resetBinaryStringOptionsCommand;
+        public RelayCommand ResetBinaryStringOptionsCommand => resetBinaryStringOptionsCommand ??= new RelayCommand(
+            p =>
+            {
+                BinaryStringMinLength = defaultBinaryStringMinLength;
+                BinaryStringMinNonLatinLength = defaultBinaryStringMinNonLatinLength;
+                BinaryStringIncludeUtf16 = defaultBinaryStringIncludeUtf16;
+                BinaryStringCodePage = defaultBinaryStringCodePage;
+            },
+            q => BinaryStringMinLength != defaultBinaryStringMinLength ||
+                BinaryStringMinNonLatinLength != defaultBinaryStringMinNonLatinLength ||
+                BinaryStringIncludeUtf16 != defaultBinaryStringIncludeUtf16 ||
+                BinaryStringCodePage != defaultBinaryStringCodePage);
 
         private RelayCommand? browseDataDirectory;
         public RelayCommand BrowseDataDirectory => browseDataDirectory ??= new RelayCommand(
@@ -1222,6 +1245,7 @@ namespace dnGREP.WPF
             ExcludeIsBinaryControlCharacterTest = Settings.Get<bool>(GrepSettings.Key.ExcludeIsBinaryControlCharacterTest);
             ExtractBinaryStrings = Settings.Get<bool>(GrepSettings.Key.ExtractBinaryStrings);
             BinaryStringMinLength = Settings.Get<int>(GrepSettings.Key.BinaryStringMinLength);
+            BinaryStringMinNonLatinLength = Settings.Get<int>(GrepSettings.Key.BinaryStringMinNonLatinLength);
             BinaryStringIncludeUtf16 = Settings.Get<bool>(GrepSettings.Key.BinaryStringIncludeUtf16);
             BinaryStringCodePage = Settings.Get<int>(GrepSettings.Key.BinaryStringCodePage);
             MaxDegreeOfParallelism = Settings.Get<int>(GrepSettings.Key.MaxDegreeOfParallelism);
@@ -1445,6 +1469,7 @@ namespace dnGREP.WPF
             Settings.Set(GrepSettings.Key.ExcludeIsBinaryControlCharacterTest, ExcludeIsBinaryControlCharacterTest);
             Settings.Set(GrepSettings.Key.ExtractBinaryStrings, ExtractBinaryStrings);
             Settings.Set(GrepSettings.Key.BinaryStringMinLength, BinaryStringMinLength);
+            Settings.Set(GrepSettings.Key.BinaryStringMinNonLatinLength, BinaryStringMinNonLatinLength);
             Settings.Set(GrepSettings.Key.BinaryStringIncludeUtf16, BinaryStringIncludeUtf16);
             Settings.Set(GrepSettings.Key.BinaryStringCodePage, BinaryStringCodePage);
             Settings.Set(GrepSettings.Key.MaxDegreeOfParallelism, MaxDegreeOfParallelism);
