@@ -4490,4 +4490,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
 それより大きなファイル (および 2GB を超えるファイル) は、一時的なディスクファイルとして展開されます。
 0 に設定すると、常にディスクが使用されます。最大値は 2047MB です。</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
 </root>
