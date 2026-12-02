@@ -491,14 +491,22 @@ namespace dnGREP.Common
                 bool isArchive = Utils.IsArchive(file);
 
                 Encoding encoding = Encoding.Default;
+                bool searchBinaryStrings = false;
                 if (codePage > -1)
                     encoding = Encoding.GetEncoding(codePage);
-                else if (!isArchive && !Utils.IsPluginFile(file) && !Utils.IsBinary(file))
-                    encoding = Utils.GetFileEncoding(file);
+                else if (!isArchive && !Utils.IsPluginFile(file))
+                {
+                    if (Utils.IsBinary(file))
+                        searchBinaryStrings = UseBinaryStrings(searchType);
+                    else
+                        encoding = Utils.GetFileEncoding(file);
+                }
 
                 pauseCancelToken.WaitWhilePausedOrThrowIfCancellationRequested();
 
-                IGrepEngine engine = GrepEngineFactory.GetSearchEngine(file, SearchParams, FileFilter, searchType);
+                IGrepEngine engine = searchBinaryStrings ?
+                    GrepEngineFactory.CreateBinaryStringsEngine(SearchParams, FileFilter) :
+                    GrepEngineFactory.GetSearchEngine(file, SearchParams, FileFilter, searchType);
 
                 if (isArchive && engine is ArchiveEngine archiveEngine)
                 {
@@ -606,13 +614,20 @@ namespace dnGREP.Common
                 bool isArchive = Utils.IsArchive(file);
 
                 Encoding encoding = Encoding.Default;
+                bool searchBinaryStrings = false;
                 if (codePage > -1)
                     encoding = Encoding.GetEncoding(codePage);
-                else if (!isArchive && !Utils.IsPluginFile(file) && !Utils.IsBinary(file))
-                    encoding = Utils.GetFileEncoding(file);
+                else if (!isArchive && !Utils.IsPluginFile(file))
+                {
+                    if (Utils.IsBinary(file))
+                        searchBinaryStrings = UseBinaryStrings(searchType);
+                    else
+                        encoding = Utils.GetFileEncoding(file);
+                }
 
-
-                IGrepEngine engine = GrepEngineFactory.GetSearchEngine(file, SearchParams, FileFilter, searchType);
+                IGrepEngine engine = searchBinaryStrings ?
+                    GrepEngineFactory.CreateBinaryStringsEngine(SearchParams, FileFilter) :
+                    GrepEngineFactory.GetSearchEngine(file, SearchParams, FileFilter, searchType);
 
                 List<GrepSearchResult> intermediateResults = [];
 
@@ -737,6 +752,12 @@ namespace dnGREP.Common
                 Interlocked.Decrement(ref counter);
                 memoryGate.Exit(reservedMemory);
             }
+        }
+
+        internal static bool UseBinaryStrings(SearchType searchType)
+        {
+            return searchType != SearchType.Hex &&
+                GrepSettings.Instance.Get<bool>(GrepSettings.Key.ExtractBinaryStrings);
         }
 
         private static List<GrepSearchResult> Merge(List<GrepSearchResult> intermediateResults)

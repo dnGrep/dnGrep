@@ -121,7 +121,9 @@ namespace dnGREP.WPF.MVHelpers
                 }
 
                 currentLine = line.LineNumber;
-                if (line.IsHexFile)
+                if (line.HasByteOffset)
+                    LineNumberColumnWidth = Math.Max(LineNumberColumnWidth, line.ByteOffset > uint.MaxValue ? 150 : 80);
+                else if (line.IsHexFile)
                     LineNumberColumnWidth = 80;
                 else if (currentLine <= 999 && LineNumberColumnWidth < 30)
                     LineNumberColumnWidth = 30;

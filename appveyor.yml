@@ -1,4 +1,4 @@
-version: 5.0.{build}.0
+version: 5.1.{build}.0
 branches:
   only:
   - master

@@ -1131,6 +1131,14 @@ namespace dnGREP.WPF
                     matchText = selectedNode.GrepLine.LineText.Substring(firstMatch.StartLocation, firstMatch.Length);
                 }
 
+                if (selectedNode.GrepLine.HasByteOffset)
+                {
+                    // line and column refer to the extracted text cache, not the binary file
+                    lineNumber = 0;
+                    columnNumber = 1;
+                    matchText = string.Empty;
+                }
+
                 FormattedGrepResult result = selectedNode.Parent;
                 OpenFileArgs fileArg = new(result.GrepResult, result.GrepResult.Pattern, pageNumber, lineNumber,
                     matchText, columnNumber, useCustomEditor, customEditorName);
@@ -1209,6 +1217,14 @@ namespace dnGREP.WPF
                     {
                         columnNumber = firstMatch.StartLocation + 1;
                         matchText = firstLine.LineText.Substring(firstMatch.StartLocation, firstMatch.Length);
+                    }
+
+                    if (firstLine.HasByteOffset)
+                    {
+                        // line and column refer to the extracted text cache, not the binary file
+                        lineNumber = 0;
+                        columnNumber = 1;
+                        matchText = string.Empty;
                     }
                 }
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace dnGREP.Common
 {
@@ -24,6 +25,22 @@ namespace dnGREP.Common
 
         public bool IsContext { get; } = false;
         public bool IsHexFile { get; set; }
+
+        /// <summary>
+        /// Byte offset in a binary file of the first character of the line, for text found by
+        /// extracting the strings from the file; -1 for all other lines. When set, it is shown
+        /// in place of the line number.
+        /// </summary>
+        public long ByteOffset { get; set; } = -1;
+
+        public bool HasByteOffset => ByteOffset >= 0;
+
+        /// <summary>
+        /// The <see cref="ByteOffset"/> as hexadecimal: 8 digits, or 16 for offsets above 4 GB
+        /// </summary>
+        public string FormattedByteOffset => ByteOffset > uint.MaxValue ?
+            ByteOffset.ToString("X16", CultureInfo.InvariantCulture) :
+            ByteOffset.ToString("X8", CultureInfo.InvariantCulture);
 
         /// <summary>
         /// Set only for lines of a replacement log (old line, new line, note); None for search results
