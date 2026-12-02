@@ -3869,4 +3869,7 @@ dnGrep "C:\Programme\dnGrep" t\w*t</value>
 Größere Dateien (sowie alle über 2 GB) werden in temporäre Dateien auf dem Datenträger entpackt.
 Auf 0 setzen, um immer den Datenträger zu verwenden. Maximum ist 2047 MB.</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
 </root>
