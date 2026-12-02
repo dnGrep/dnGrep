@@ -4573,4 +4573,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
 更大的文件（及任何超出 2 GB 的文件）会提取到临时磁盘文件。
 设为 0 始终使用磁盘。最大为 2047 MB。</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>重置</value>
+  </data>
 </root>
