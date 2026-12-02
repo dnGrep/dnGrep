@@ -2465,7 +2465,7 @@ Establece el indicador de búsqueda de palabras completas: True o False.</value>
     <comment>Main window, search option label</comment>
   </data>
   <data name="ScriptHint_set_skipremotecloudstoragefiles" xml:space="preserve">
-    <value>Omitir archivos en la nube</value>
+    <value>Omitir archivos de almacén en la nube remota</value>
     <comment>Script editor command/target tooltip</comment>
   </data>
   <data name="Options_EditorOK" xml:space="preserve">
@@ -3134,5 +3134,47 @@ Establece el indicador de búsqueda de palabras completas: True o False.</value>
   </data>
   <data name="ScriptHint_set_hoursto" xml:space="preserve">
     <value>Hora de la fecha 'Past' horas filtro</value>
+  </data>
+  <data name="ScriptHint_set_stopafterfirstmatch" xml:space="preserve">
+    <value>Detente tras el primer partido</value>
+  </data>
+  <data name="Options_SearchOptions" xml:space="preserve">
+    <value>Opciones de búsqueda</value>
+  </data>
+  <data name="Main_Results_CopyFiles" xml:space="preserve">
+    <value>Copiar archivos…</value>
+  </data>
+  <data name="Main_Results_MoveFiles" xml:space="preserve">
+    <value>Mover archivos…</value>
+  </data>
+  <data name="Main_Results_DeleteFiles" xml:space="preserve">
+    <value>Eliminar archivos</value>
+  </data>
+  <data name="Main_SortMenu_ReadOnly" xml:space="preserve">
+    <value>Solo‐lectura</value>
+  </data>
+  <data name="Bookmarks_Summary_NotGlobal" xml:space="preserve">
+    <value>No global</value>
+  </data>
+  <data name="BookmarkDetails_Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="Main_Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="ScriptHint_set_global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="Options_FocusResultsTree" xml:space="preserve">
+    <value>Árbol del resultado</value>
+  </data>
+  <data name="Keyboard_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="StringMap_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Restablecer</value>
   </data>
 </root>
