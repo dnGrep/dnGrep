@@ -3548,4 +3548,7 @@ Defineix el patró o text que cal cercar dins del conjunt de fitxers. Ha de ser 
 Els fitxers més grans (i tots els que superen els 2 GB) es descomprimeixen en fitxers temporals al disc.
 Establiu-ho a 0 per utilitzar sempre el disc. El màxim és 2047 MB.</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Restableix</value>
+  </data>
 </root>
