@@ -2715,4 +2715,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="MessageBox_Remove" xml:space="preserve">
     <value>הסר:</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>איפוס</value>
+  </data>
 </root>
