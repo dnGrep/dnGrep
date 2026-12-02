@@ -3878,4 +3878,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
 Les fichiers volumineux (et ceux dont la taille dépasse 2 Go) sont extraits via des fichiers temporaires sur le disque. 
 Mettre à 0 pour toujours utiliser le disque. La valeur maximale est de 2 047 Mo.</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
 </root>
