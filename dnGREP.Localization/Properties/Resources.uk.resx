@@ -3526,7 +3526,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
     <value>Знайти далі (F3)</value>
   </data>
   <data name="Options_MatchCase" xml:space="preserve">
-    <value>Відмінок сірника</value>
+    <value>Враховувати регістр</value>
   </data>
   <data name="Options_MatchWholeWords" xml:space="preserve">
     <value>З’єднайте цілі слова</value>
@@ -3617,5 +3617,14 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   </data>
   <data name="Options_SearchMemoryNoFixedLimit" xml:space="preserve">
     <value>Немає фіксованого ліміту</value>
+  </data>
+  <data name="Main_SearchType_Fuzzy" xml:space="preserve">
+    <value>Fuzzy (нечіткий пошук)</value>
+  </data>
+  <data name="Main_SearchType_ApproximateStringMatching" xml:space="preserve">
+    <value>Приблизне порівння рядків</value>
+  </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Скинути</value>
   </data>
 </root>
