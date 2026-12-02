@@ -3653,4 +3653,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
 Daha büyük dosyalar (ve 2 GB'ı aşan tüm dosyalar) geçici disk dosyalarına çıkarılır.
 Her zaman disk kullanılması için 0 olarak ayarlayın. Maksimum değer 2047 MB'tır.</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
 </root>
