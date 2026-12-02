@@ -4515,4 +4515,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
 較大的檔案 (及任何超過 2 GB 的檔案) 將解壓縮至硬碟暫存檔.
 設為 0 表示一律使用硬碟. 最大值為 2047 MB.</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>重置</value>
+  </data>
 </root>
