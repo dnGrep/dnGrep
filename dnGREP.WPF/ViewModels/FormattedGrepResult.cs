@@ -195,7 +195,7 @@ namespace dnGREP.WPF
                 else
                 {
                     string? dirName = Path.GetDirectoryName(GrepResult.FileNameDisplayed) ?? string.Empty;
-                    if (basePath.EndsWith(Path.DirectorySeparatorChar))
+                    if (basePath.EndsWith(Path.DirectorySeparatorChar, StringComparison.Ordinal))
                     {
                         dirName += pathSeparator; // ensure trailing separator for relative path calculation
                     }

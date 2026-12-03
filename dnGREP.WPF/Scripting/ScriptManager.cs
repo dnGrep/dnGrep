@@ -274,7 +274,7 @@ namespace dnGREP.WPF
         {
             string result = value.TrimStart();
 
-            if (result.StartsWith('"') && result.TrimEnd().EndsWith('"'))
+            if (result.StartsWith('"', StringComparison.Ordinal) && result.TrimEnd().EndsWith('"', StringComparison.Ordinal))
             {
                 result = result.TrimEnd();
                 result = result[1..^1];

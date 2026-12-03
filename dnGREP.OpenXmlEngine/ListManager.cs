@@ -206,15 +206,15 @@ namespace dnGREP.Engines.OpenXml
             {
                 //this is only good for locale == English
                 string countString = count.ToString();
-                if (countString.EndsWith('1'))
+                if (countString.EndsWith('1', StringComparison.Ordinal))
                 {
                     return countString + "st";
                 }
-                else if (countString.EndsWith('2'))
+                else if (countString.EndsWith('2', StringComparison.Ordinal))
                 {
                     return countString + "nd";
                 }
-                else if (countString.EndsWith('3'))
+                else if (countString.EndsWith('3', StringComparison.Ordinal))
                 {
                     return countString + "rd";
                 }

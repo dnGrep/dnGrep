@@ -1022,7 +1022,7 @@ namespace dnGREP.Common
                 FileSearchType mode = FileSearchType.Asterisk;
                 foreach (string line in File.ReadAllLines(filePath, Encoding.UTF8))
                 {
-                    if (line.StartsWith('#'))
+                    if (line.StartsWith('#', StringComparison.Ordinal))
                     {
                         continue;
                     }
@@ -1039,7 +1039,7 @@ namespace dnGREP.Common
                             {
                                 mode = FileSearchType.Regex;
                             }
-                            else // wildcard, asterisk, or whatever defaul to this
+                            else // wildcard, asterisk, or whatever default to this
                             {
                                 mode = FileSearchType.Asterisk;
                             }
@@ -1049,7 +1049,7 @@ namespace dnGREP.Common
 
                     // a pattern line
                     string pattern = line;
-                    int pos = pattern.IndexOf('#', 0);
+                    int pos = pattern.IndexOf('#', 0, StringComparison.Ordinal);
                     if (pos > 0)
                     {
                         pattern = pattern[..pos].Trim();
@@ -2147,9 +2147,9 @@ namespace dnGREP.Common
                 {
                     if (line.EndsWith("\r\n", StringComparison.Ordinal))
                         return "\r\n";
-                    else if (line.EndsWith('\n'))
+                    else if (line.EndsWith('\n', StringComparison.Ordinal))
                         return "\n";
-                    else if (line.EndsWith('\r'))
+                    else if (line.EndsWith('\r', StringComparison.Ordinal))
                         return "\r";
                 }
             }
@@ -2212,7 +2212,7 @@ namespace dnGREP.Common
                                 break;
                             }
 
-                            pageNumber += line.Count(c => c.Equals('\f'));
+                            pageNumber += line.Count(c => c.Equals('\f', StringComparison.Ordinal));
                             // replace the form feed character with a zero width space; keeps the same character count
                             line = line.Replace("\f", ZWSP, StringComparison.Ordinal);
                             lineToPageMap.Add(lineNumber, pageNumber);
@@ -2992,9 +2992,9 @@ namespace dnGREP.Common
                 return text;
             if (text.EndsWith("\r\n", StringComparison.Ordinal))
                 return text[..^2];
-            else if (text.EndsWith('\r'))
+            else if (text.EndsWith('\r', StringComparison.Ordinal))
                 return text[..^1];
-            else if (text.EndsWith('\n'))
+            else if (text.EndsWith('\n', StringComparison.Ordinal))
                 return text[..^1];
             else
                 return text;

@@ -137,7 +137,7 @@ namespace dnGREP.Common
         {
             if (DateTime.TryParseExact(input, "yyyy-MM-ddTHH:mm:ss.fffzzz", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out DateTime dt))
             {
-                if (input.EndsWith("00:00", StringComparison.Ordinal) || input.EndsWith('Z'))
+                if (input.EndsWith("00:00", StringComparison.Ordinal) || input.EndsWith('Z', StringComparison.Ordinal))
                 {
                     if (dt.Kind == DateTimeKind.Local)
                     {
@@ -276,7 +276,7 @@ namespace dnGREP.Common
 
         public static string StripQuotes(this string input)
         {
-            if (input.Length > 2 && input.StartsWith('"') && input.EndsWith('"'))
+            if (input.Length > 2 && input.StartsWith('"', StringComparison.Ordinal) && input.EndsWith('"', StringComparison.Ordinal))
             {
                 input = input[1..^1];
             }

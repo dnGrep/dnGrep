@@ -31,7 +31,7 @@ namespace dnGREP.Common.UI
             if (string.IsNullOrWhiteSpace(path))
                 return string.Empty;
 
-            if (path.StartsWith('"') && path.EndsWith('"'))
+            if (path.StartsWith('"', StringComparison.Ordinal) && path.EndsWith('"', StringComparison.Ordinal))
             {
                 return path;
             }
@@ -57,7 +57,7 @@ namespace dnGREP.Common.UI
             }
 
             // check if it is already quoted
-            if (path.StartsWith('"') || path.EndsWith('"'))
+            if (path.StartsWith('"', StringComparison.Ordinal) || path.EndsWith('"', StringComparison.Ordinal))
             {
                 return path;
             }
@@ -101,8 +101,8 @@ namespace dnGREP.Common.UI
                     {
                         cleaned = EverythingSearchFactory.Instance.RemovePrefixes(cleaned);
 
-                        if (cleaned.StartsWith('"') || cleaned.EndsWith('"') ||
-                            cleaned.StartsWith('(') || cleaned.EndsWith(')'))
+                        if (cleaned.StartsWith('"', StringComparison.Ordinal) || cleaned.EndsWith('"', StringComparison.Ordinal) ||
+                            cleaned.StartsWith('(', StringComparison.Ordinal) || cleaned.EndsWith(')', StringComparison.Ordinal))
                         {
                             cleaned = cleaned.Trim('\"', '(', ')', ' ').Trim();
                         }

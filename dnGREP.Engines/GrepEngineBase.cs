@@ -307,7 +307,7 @@ namespace dnGREP.Engines
 
                 // the standard regex behavior is to exclude the newline chars in the match
                 // but this only works for \n, not \r\n or \r
-                if (!regexOptions.HasFlag(RegexOptions.Singleline) && value.EndsWith('\r'))
+                if (!regexOptions.HasFlag(RegexOptions.Singleline) && value.EndsWith('\r', StringComparison.Ordinal))
                 {
                     length -= 1;
                     value = value.TrimEnd('\r');
@@ -326,7 +326,7 @@ namespace dnGREP.Engines
                             int groupStart = group.Index;
                             length = group.Length;
                             value = group.Value;
-                            if (value.EndsWith('\r'))
+                            if (value.EndsWith('\r', StringComparison.Ordinal))
                             {
                                 length -= 1;
                                 value = value.TrimEnd('\r');
@@ -663,7 +663,7 @@ namespace dnGREP.Engines
             IEnumerable<GrepMatch> replaceItems, PauseCancelToken pauseCancelToken)
         {
             // shouldn't get here, but skip non-xml files:
-            if (text.StartsWith('<'))
+            if (text.StartsWith('<', StringComparison.Ordinal))
             {
                 XmlDocument xmlDoc = new();
                 xmlDoc.LoadXml(text);

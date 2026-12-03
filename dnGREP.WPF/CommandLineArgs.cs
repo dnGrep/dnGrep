@@ -131,7 +131,7 @@ namespace dnGREP.WPF
             if (string.IsNullOrWhiteSpace(path))
                 return string.Empty;
 
-            if (path.StartsWith('"') && path.EndsWith('"'))
+            if (path.StartsWith('"', StringComparison.Ordinal) && path.EndsWith('"', StringComparison.Ordinal))
             {
                 return path;
             }
@@ -150,7 +150,7 @@ namespace dnGREP.WPF
         {
             List<PathToken> tokens = [];
 
-            if (csvText.StartsWith('"') && csvText.EndsWith('"') && csvText.CountChar('"') == 2)
+            if (csvText.StartsWith('"', StringComparison.Ordinal) && csvText.EndsWith('"', StringComparison.Ordinal) && csvText.CountChar('"') == 2)
             {
                 csvText = csvText.StripQuotes();
             }
@@ -198,7 +198,7 @@ namespace dnGREP.WPF
                 next = next.TrimStart();
 
                 // is the next non-whitespace character a quote?
-                if (next.StartsWith('"'))
+                if (next.StartsWith('"', StringComparison.Ordinal))
                 {
                     return true;
                 }
@@ -242,7 +242,7 @@ namespace dnGREP.WPF
                 if (!string.IsNullOrEmpty(arg))
                 {
                     // old style command line args
-                    if (idx < 2 && !(arg.StartsWith('/') || arg.StartsWith('-')))
+                    if (idx < 2 && !(arg.StartsWith('/', StringComparison.Ordinal) || arg.StartsWith('-', StringComparison.Ordinal)))
                     {
                         if (idx == 0)
                         {

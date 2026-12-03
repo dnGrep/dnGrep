@@ -255,7 +255,7 @@ namespace dnGREP.WPF
                 if (!string.IsNullOrEmpty(line) && line.Contains('\f', StringComparison.Ordinal) &&
                     !(reader.EndOfStream && line.Equals("\f", StringComparison.Ordinal)))
                 {
-                    pageNumber += line.Count(c => c.Equals('\f'));
+                    pageNumber += line.Count(c => c.Equals('\f', StringComparison.Ordinal));
                     if (!lineNumberMargin.LineToPageMap.TryAdd(lineNumber, pageNumber))
                     {
                         lineNumberMargin.LineToPageMap[lineNumber] = pageNumber;
