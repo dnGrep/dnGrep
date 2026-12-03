@@ -3872,4 +3872,22 @@ Auf 0 setzen, um immer den Datenträger zu verwenden. Maximum ist 2047 MB.</valu
   <data name="Options_BinaryStringReset" xml:space="preserve">
     <value>Zurücksetzen</value>
   </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>UTF-16-Zeichenfolgen einbeziehen</value>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>ANSI-Codepage für Zeichenfolgen in Binärdateien</value>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>Keine (nur UTF-8 und UTF-16)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>Mindestlänge von Zeichenkette in Zeichen</value>
+  </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>Mindestlänge nicht-lateinischer Zeichenkette in Zeichen</value>
+  </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>Nach Textzeichenfolgen in Binärdateien suchen und Kodierung automatisch erkennen</value>
+  </data>
 </root>
