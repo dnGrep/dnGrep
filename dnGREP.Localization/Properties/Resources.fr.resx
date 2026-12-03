@@ -3881,4 +3881,22 @@ Mettre à 0 pour toujours utiliser le disque. La valeur maximale est de 2 047 
   <data name="Options_BinaryStringReset" xml:space="preserve">
     <value>Réinitialiser</value>
   </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>Rechercher des chaînes dans des fichiers binaires en détectant automatiquement l'encodage</value>
+  </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>Inclure les chaînes UTF-16</value>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>Page de codes ANSI pour les chaînes de fichiers binaires</value>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>Aucune (UTF-8 et UTF-16 seulement)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>Longueur minimale de la chaîne en caractères</value>
+  </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>Longueur minimale des chaînes non latines en caractères</value>
+  </data>
 </root>
