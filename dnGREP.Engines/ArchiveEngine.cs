@@ -284,8 +284,8 @@ namespace dnGREP.Engines
                     encoding = fileData.Encoding;
                 }
 
-                // a binary file is searched for its text strings unless the user chose a code page
-                bool searchBinaryStrings = fileData.IsBinary && encoding == Encoding.Default &&
+                // a binary file is searched for its text strings whatever encoding the user selected
+                bool searchBinaryStrings = fileData.IsBinary &&
                     !Utils.IsPluginFile(innerFileName) && GrepCore.UseBinaryStrings(searchType);
 
                 StartingFileSearch?.Invoke(this, new DataEventArgs<string>(innerFileName));
