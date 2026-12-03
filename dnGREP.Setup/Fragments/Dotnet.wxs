@@ -83,16 +83,13 @@
         <File Id="filD101FC4DA814CAB2847D9DA443BA18C2" KeyPath="yes" Source="$(var.PublishDir)\mscordaccore.dll" />
       </Component>
       <Component Id="cmpE115ABDFD132AD880024EE2939D54BF1" Guid="{3060FE5D-6F21-43CB-A584-57BD23D9FDF9}">
-        <File Id="fil50ADE2B6BA6A9BAD2A38D1A83A3227E4" KeyPath="yes" Source="$(var.PublishDir)\mscordaccore_$(var.Platform.Id)_$(var.Platform.Id)_10.0.1526.53008.dll" />
+        <File Id="fil50ADE2B6BA6A9BAD2A38D1A83A3227E4" KeyPath="yes" Source="$(var.PublishDir)\mscordaccore_$(var.Platform.Id)_$(var.Platform.Id)_11.0.26.53018.dll" />
       </Component>
       <Component Id="cmp8919AF6C6904B98D882508E0D18E868B" Guid="{FAC75B35-5646-4042-8BBB-B7FD5AEE4476}">
         <File Id="filA9E828B55293AF9546D153D082D8422A" KeyPath="yes" Source="$(var.PublishDir)\mscordbi.dll" />
       </Component>
       <Component Id="cmp7577286A8F10F8F703AD913FE53F4644" Guid="{8CA1707E-05C3-4F98-A82D-8E565DEA8A56}">
         <File Id="fil7632E9DC4594FB3C7C7EB2201CE51F90" KeyPath="yes" Source="$(var.PublishDir)\mscorlib.dll" />
-      </Component>
-      <Component Id="cmpEC7B517671C5EF0B726D1294D64F5E0D" Guid="{174186C7-5820-4491-A259-63D1E46E6331}">
-        <File Id="fil59B814FA59D115314D63B73FC2FC2A42" KeyPath="yes" Source="$(var.PublishDir)\mscorrc.dll" />
       </Component>
       <Component Id="cmp6F930B2278867526BE9CFF7BF95CB29A" Guid="{B1F6C995-1E01-4E93-BB12-B0040811676B}">
         <File Id="filC4E76BA6B916D0CC227AA593533698F1" KeyPath="yes" Source="$(var.PublishDir)\msquic.dll" />
@@ -764,6 +761,36 @@
       <Component Id="cmp901B0C324E43455FAADD210C97DBC1DC" Guid="{20C623BD-3DFB-43AC-84A7-8F6C8BAD6558}">
         <File Id="fil3068579F7B6A47628CE418C7EF29F330" KeyPath="yes" Source="$(var.PublishDir)\System.Windows.Primitives.dll" />
       </Component>
+      <Component Id="cmp2845C8B1450042F38A7008D102A13D34" Guid="{50CD5862-0742-44D6-BCB9-F18FB79CC57B}">
+        <File Id="fil6E87858567604E09BFF25D51377B411C" KeyPath="yes" Source="$(var.PublishDir)\ijwhost.dll" />
+      </Component>
+      <Component Id="cmp9E59CE3AC3DF4BAD98698CC1666CE4FB" Guid="{6F917F9D-5FD4-44E7-AB51-F4F314A44BDE}">
+        <File Id="filF89DF9A1C82B4E40AD230757FC0DE722" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.Caching.Abstractions.dll" />
+      </Component>
+      <Component Id="cmp26E6012EBC144AA08AF052B727830C78" Guid="{5AEE62DF-ECAC-4F51-A0D1-72253EE00B78}">
+        <File Id="fil6A06B018948541A2BA5EE31764732D85" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.Configuration.Abstractions.dll" />
+      </Component>
+      <Component Id="cmp45073CB74901436FBF0199E7FFCFA07D" Guid="{253C87B9-06BD-47BB-AAD9-2AC3892AE4F5}">
+        <File Id="filB64FDF88C7804C9FAE7E3A0496324A2E" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+      </Component>
+      <Component Id="cmp1BADFD46FFD94CADB3E42224B55BADE7" Guid="{50A981E3-914C-43FD-ACB9-FAC0FD9F07FC}">
+        <File Id="fil08E4877252E64CDE9A12ADB3CDC7BEF2" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.Diagnostics.Abstractions.dll" />
+      </Component>
+      <Component Id="cmpA8398641F929429FB76805FCF4FEA27A" Guid="{30250B3D-1A37-4E3B-BE9F-13C0B9FDC20C}">
+        <File Id="filCECB0E195A1D465AB9B1616955708343" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.FileProviders.Abstractions.dll" />
+      </Component>
+      <Component Id="cmp68C731C113E946869F667518B29B0B0B" Guid="{073934DB-9B36-4F5E-BFF8-0F96F2902657}">
+        <File Id="filD1541430EB4F49B6B60AABFBB09F37F5" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.Hosting.Abstractions.dll" />
+      </Component>
+      <Component Id="cmp7A203ED7773F44DB960B839BAEA168EB" Guid="{FF379F0D-2F51-4DE1-A0C9-E4C29E2E9C5C}">
+        <File Id="fil4F5F29346E244FFE8084BA1D30FE0CFA" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.Logging.Abstractions.dll" />
+      </Component>
+      <Component Id="cmp3F877081ED744A6A813B10C38816ABD1" Guid="{2E26B0D8-BA66-4796-99FD-E8D3CE5AC6D1}">
+        <File Id="fil51FCB165BCC2458A87B6156B6C9BB24D" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.Options.dll" />
+      </Component>
+      <Component Id="cmp22CBA3C6E4F84AD4A3C90402DE029CEF" Guid="{A2BECB0C-83A3-4E0E-B1A0-7E71F1560053}">
+        <File Id="filBA4232072A284930B905ED27C9A17834" KeyPath="yes" Source="$(var.PublishDir)\Microsoft.Extensions.Primitives.dll" />
+      </Component>
     </DirectoryRef>
   </Fragment>
   <Fragment>
@@ -796,7 +823,6 @@
       <ComponentRef Id="cmpE115ABDFD132AD880024EE2939D54BF1" />
       <ComponentRef Id="cmp8919AF6C6904B98D882508E0D18E868B" />
       <ComponentRef Id="cmp7577286A8F10F8F703AD913FE53F4644" />
-      <ComponentRef Id="cmpEC7B517671C5EF0B726D1294D64F5E0D" />
       <ComponentRef Id="cmp6F930B2278867526BE9CFF7BF95CB29A" />
       <ComponentRef Id="cmp921C9DB1539A19CC0B4105688D50941F" />
       <ComponentRef Id="cmp474E0FF6D5115493C45AC680360176C7" />
@@ -1020,6 +1046,16 @@
       <ComponentRef Id="cmpDD61F204336C46A8AA2BF033F5B278E2" />
       <ComponentRef Id="cmpC4262822DA494D318E3ED1804943E86D" />
       <ComponentRef Id="cmp901B0C324E43455FAADD210C97DBC1DC" />
-    </ComponentGroup>
+      <ComponentRef Id="cmp2845C8B1450042F38A7008D102A13D34" />
+      <ComponentRef Id="cmp9E59CE3AC3DF4BAD98698CC1666CE4FB" />
+      <ComponentRef Id="cmp26E6012EBC144AA08AF052B727830C78" />
+      <ComponentRef Id="cmp45073CB74901436FBF0199E7FFCFA07D" />
+      <ComponentRef Id="cmp1BADFD46FFD94CADB3E42224B55BADE7" />
+      <ComponentRef Id="cmpA8398641F929429FB76805FCF4FEA27A" />
+      <ComponentRef Id="cmp68C731C113E946869F667518B29B0B0B" />
+      <ComponentRef Id="cmp7A203ED7773F44DB960B839BAEA168EB" />
+      <ComponentRef Id="cmp3F877081ED744A6A813B10C38816ABD1" />
+      <ComponentRef Id="cmp22CBA3C6E4F84AD4A3C90402DE029CEF" />
+     </ComponentGroup>
   </Fragment>
 </Wix>
