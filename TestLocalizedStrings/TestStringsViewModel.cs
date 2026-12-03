@@ -17,7 +17,7 @@ namespace dnGREP.TestLocalizedStrings
         private const string Match = "%match";
         private const string Column = "%column";
 
-        private static Dictionary<string, string> AppCultures => new()
+        private static Dictionary<string, string> AppCultures { get; } = new()
             {
                 { "ar", "العربية" },
                 { "bg", "Български" },

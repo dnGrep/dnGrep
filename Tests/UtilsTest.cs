@@ -1323,28 +1323,32 @@ namespace Tests
             Assert.Equal(expected, Utils.IsBinary(sourceFolder + file));
         }
 
+        private static IEnumerable<object?[]>? _testPathsSource;
         public static IEnumerable<object?[]> TestGetPaths_Source
         {
             get
             {
-                yield return new object?[] { "{0}\\TestCase5\\big-word-document.doc", 1 };
-                yield return new object?[] { "{0}\\TestCase7;{0}\\TestCase7", 2 };
-                yield return new object?[] { "{0}\\TestCase5;{0}\\TestCase7", 2 };
-                yield return new object?[] { "{0}\\TestCase7\\Test,Folder\\;{0}\\TestCase7", 2 };
-                yield return new object?[] { "{0}\\TestCase7\\Test;Folder\\;{0}\\TestCase7", 2 };
-                yield return new object?[] { "{0}\\TestCase7\\Test;Folder\\;{0}\\TestCase7;{0}\\TestCase7\\Test;Folder\\", 3 };
-                yield return new object?[] { "{0}\\TestCase7\\Test;Folder;{0}\\TestCase7;{0}\\TestCase7\\Test;Folder", 3 };
-                yield return new object?[] { "{0}\\TestCase7\\Test;Folder ;{0}\\TestCase7;{0}\\TestCase7\\Test;Folder", 3 };
-                yield return new object?[] { "{0}\\TestCase7\\Test;Folder;{0}\\TestCase7 ;{0}\\TestCase7\\Test;Folder", 3 };
-                yield return new object?[] { "{0}\\TestCase7\\Test;Folder;{0}\\TestCase7;{0}\\TestCase7\\Test;Folder ", 3 };
-                yield return new object?[] { null, 0 };
-                yield return new object?[] { "", 0 };
-                yield return new object?[] { "{0}\\TestCase7\\log*", 2 };
-                yield return new object?[] { "{0}\\TestCase7\\log?", 2 };
-                yield return new object?[] { "{0}\\TestCase7\\Test*", 3 };
-                yield return new object?[] { "{0}\\TestCase7\\logA\\*.txt", 1 };
-                yield return new object?[] { "{0}\\TestCase7\\Test,Folder\\log?", 2 };
-                yield return new object?[] { "{0}\\TestCase7\\Test,Folder\\logA\\*.txt", 1 };
+                _testPathsSource ??= [
+                    ["{0}\\TestCase5\\big-word-document.doc", 1],
+                    ["{0}\\TestCase7,{0}\\TestCase7", 2],
+                    ["{0}\\TestCase5,{0}\\TestCase7", 2],
+                    ["{0}\\TestCase7\\Test,Folder\\,{0}\\TestCase7", 2],
+                    ["{0}\\TestCase7\\Test,Folder\\,{0}\\TestCase7", 2],
+                    ["{0}\\TestCase7\\Test,Folder\\,{0}\\TestCase7,{0}\\TestCase7\\Test,Folder\\", 3],
+                    ["{0}\\TestCase7\\Test,Folder,{0}\\TestCase7,{0}\\TestCase7\\Test,Folder", 3],
+                    ["{0}\\TestCase7\\Test,Folder ,{0}\\TestCase7,{0}\\TestCase7\\Test,Folder", 3],
+                    ["{0}\\TestCase7\\Test,Folder,{0}\\TestCase7 ,{0}\\TestCase7\\Test,Folder", 3],
+                    ["{0}\\TestCase7\\Test,Folder,{0}\\TestCase7,{0}\\TestCase7\\Test,Folder ", 3],
+                    [null, 0],
+                    ["", 0],
+                    ["{0}\\TestCase7\\log*", 2],
+                    ["{0}\\TestCase7\\log?", 2],
+                    ["{0}\\TestCase7\\Test*", 3],
+                    ["{0}\\TestCase7\\logA\\*.txt", 1],
+                    ["{0}\\TestCase7\\Test,Folder\\log?", 2],
+                    ["{0}\\TestCase7\\Test,Folder\\logA\\*.txt", 1],
+                ];
+                return _testPathsSource;
             }
         }
 

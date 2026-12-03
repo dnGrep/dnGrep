@@ -406,20 +406,24 @@ namespace dnGREP.WPF
         /// </summary>
         private void ResultsViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName != nameof(GrepSearchResultsViewModel.IsLogDisplayed)) {
+            if (e.PropertyName != nameof(GrepSearchResultsViewModel.IsLogDisplayed))
+            {
                 return;
             }
 
             RaiseLogMenuStateChanged();
 
-            if (ResultsViewModel.IsLogDisplayed) {
-                if (!logForcedMaximize) {
+            if (ResultsViewModel.IsLogDisplayed)
+            {
+                if (!logForcedMaximize)
+                {
                     maximizedBeforeLog = IsResultTreeMaximized;
                     logForcedMaximize = true;
                     IsResultTreeMaximized = true;
                 }
             }
-            else if (logForcedMaximize) {
+            else if (logForcedMaximize)
+            {
                 logForcedMaximize = false;
                 IsResultTreeMaximized = maximizedBeforeLog;
             }
@@ -431,7 +435,8 @@ namespace dnGREP.WPF
         /// </summary>
         private void RestoreMaximizedState()
         {
-            if (logForcedMaximize) {
+            if (logForcedMaximize)
+            {
                 logForcedMaximize = false;
                 IsResultTreeMaximized = maximizedBeforeLog;
             }
@@ -2289,8 +2294,10 @@ namespace dnGREP.WPF
                             ResultsViewModel.EndLog(true);
                             StatusMessage = statusBeforeLog;
                         }
-                        foreach (GrepSearchResult gsr in replaceList) {
-                            foreach (GrepMatch match in gsr.Matches) {
+                        foreach (GrepSearchResult gsr in replaceList)
+                        {
+                            foreach (GrepMatch match in gsr.Matches)
+                            {
                                 match.ReplaceMatch = false;
                             }
                         }
@@ -4229,7 +4236,7 @@ namespace dnGREP.WPF
 
         public class IgnoreFilterFile(string name, string filePath) : IComparable<IgnoreFilterFile>, IComparable, IEquatable<IgnoreFilterFile>
         {
-            public static IgnoreFilterFile None => new(string.Empty, string.Empty);
+            public static IgnoreFilterFile None { get; } = new(string.Empty, string.Empty);
 
             public string Name { get; private set; } = name;
             public string FilePath { get; private set; } = filePath;

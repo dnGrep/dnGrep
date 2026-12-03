@@ -138,13 +138,16 @@ namespace dnGREP.WPF
             }
         }
 
-        public IScriptCommand ExpandFileFiltersCommand => new ScriptCommand<bool>(
+        private IScriptCommand? _expandFileFiltersCommand;
+        public IScriptCommand ExpandFileFiltersCommand => _expandFileFiltersCommand ??= new ScriptCommand<bool>(
             param => IsFiltersExpanded = param);
 
-        public IScriptCommand MaximizeResultsCommand => new ScriptCommand<bool>(
+        private IScriptCommand? _maximizeResultsCommand;
+        public IScriptCommand MaximizeResultsCommand => _maximizeResultsCommand ??= new ScriptCommand<bool>(
             param => IsResultTreeMaximized = param);
 
-        public IScriptCommand ExpandResultOptionsCommand => new ScriptCommand<bool>(
+        private IScriptCommand? _expandResultOptionsCommand;
+        public IScriptCommand ExpandResultOptionsCommand => _expandResultOptionsCommand ??= new ScriptCommand<bool>(
             param => IsResultOptionsExpanded = param);
 
         /// <summary>
