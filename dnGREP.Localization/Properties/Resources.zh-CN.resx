@@ -4576,4 +4576,22 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Options_BinaryStringReset" xml:space="preserve">
     <value>重置</value>
   </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>在二进制文件中搜索文本字符串，自动检测编码</value>
+  </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>包括 UTF-16 字符串</value>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>二进制文件字符串使用 ANSI 编码页</value>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>无 (仅 UTF-8 和 UTF-16)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>字符串最短由几个字符组成</value>
+  </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>非拉丁字母字符串最少由几个字符组成</value>
+  </data>
 </root>
