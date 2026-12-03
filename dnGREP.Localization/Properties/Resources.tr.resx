@@ -3637,6 +3637,23 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
     <value>Çok satırlı veya XPath tabanlı değiştirmelerde, değiştirilen metin gösterilmez</value>
   </data>
   <data name="Options_SearchMemoryNoFixedLimit" xml:space="preserve">
-    <value>Sabit sınır yok</value>
+    <value>Sabit bir sınır yok</value>
+  </data>
+  <data name="Options_SearchMemoryLimit" xml:space="preserve">
+    <value>Paralel olarak aranan dosyalar için bellek sınırı (yüklü belleğin yüzdesi olarak)</value>
+  </data>
+  <data name="Options_SearchMemoryLimitHint" xml:space="preserve">
+    <value>Büyük dosyalar, diğer dosyaların işlemleri bitene kadar bekletilir. Daha düşük bir sınır, daha az bellek kullanılmasını sağlar ancak çok büyük dosyalardaki aramaları yavaşlatabilir. Sınırı aşan tek bir dosya olsa bile, bu dosyada yine de arama yapılır. Belirlenen sınır bir tahmin niteliğinde olduğundan, kullanılan bellek miktarı biraz daha yüksek olabilir. Sınırı devre dışı bırakmak için "Sabit sınır yok" seçeneğini belirleyin.</value>
+  </data>
+  <data name="Options_ArchiveMemoryThreshold" xml:space="preserve">
+    <value>Arşiv dosyalarını belleğe şu boyuta kadar (MB) çıkart</value>
+  </data>
+  <data name="Options_ArchiveMemoryThresholdHint" xml:space="preserve">
+    <value>Arşivlenmiş dosyaları, hız sağlamak amacıyla, bu boyuta kadar RAM'e çıkarır.
+Daha büyük dosyalar (ve 2 GB'ı aşan tüm dosyalar) geçici disk dosyalarına çıkarılır.
+Her zaman disk kullanılması için 0 olarak ayarlayın. Maksimum değer 2047 MB'tır.</value>
+  </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Sıfırla</value>
   </data>
 </root>

@@ -2473,4 +2473,7 @@
   <data name="MessageBox_Remove" xml:space="preserve">
     <value>Remove</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Tilbakestill</value>
+  </data>
 </root>

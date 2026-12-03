@@ -4483,4 +4483,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Options_SearchMemoryNoFixedLimit" xml:space="preserve">
     <value>Без фиксированного лимита</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
 </root>
