@@ -29,6 +29,7 @@ namespace Tests
             cacheFolder = Path.Combine(Utils.GetCacheFolder(), "dnGREP-BinaryStrings");
             originalExtract = GrepSettings.Instance.Get<bool>(GrepSettings.Key.ExtractBinaryStrings);
             originalExpand = GrepSettings.Instance.Get<bool>(GrepSettings.Key.ExpandResults);
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
             using MemoryStream ms = new();
             ms.Write(new byte[64]);
@@ -98,6 +99,17 @@ namespace Tests
             Assert.Equal(needleOffset, line.ByteOffset);
             Assert.Contains(ArchiveDirectory.ArchiveSeparator, result.FileNameDisplayed, StringComparison.Ordinal);
             Assert.False(string.IsNullOrEmpty(result.FileInfo.TempFile));
+        }
+
+        [Fact]
+        public void ExplicitEncodingDoesNotChangeTheSearchOfABinaryFileInAnArchive()
+        {
+            GrepSettings.Instance.Set(GrepSettings.Key.ExtractBinaryStrings, true);
+
+            GrepSearchResult result = Dll(Search("needle", codePage: 1252));
+
+            GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
+            Assert.Equal(needleOffset, line.ByteOffset);
         }
 
         [Fact]

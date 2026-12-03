@@ -490,17 +490,7 @@ namespace dnGREP.Common
 
                 bool isArchive = Utils.IsArchive(file);
 
-                Encoding encoding = Encoding.Default;
-                bool searchBinaryStrings = false;
-                if (codePage > -1)
-                    encoding = Encoding.GetEncoding(codePage);
-                else if (!isArchive && !Utils.IsPluginFile(file))
-                {
-                    if (Utils.IsBinary(file))
-                        searchBinaryStrings = UseBinaryStrings(searchType);
-                    else
-                        encoding = Utils.GetFileEncoding(file);
-                }
+                bool searchBinaryStrings = SelectEncoding(file, isArchive, searchType, codePage, out Encoding encoding);
 
                 pauseCancelToken.WaitWhilePausedOrThrowIfCancellationRequested();
 
@@ -613,17 +603,7 @@ namespace dnGREP.Common
 
                 bool isArchive = Utils.IsArchive(file);
 
-                Encoding encoding = Encoding.Default;
-                bool searchBinaryStrings = false;
-                if (codePage > -1)
-                    encoding = Encoding.GetEncoding(codePage);
-                else if (!isArchive && !Utils.IsPluginFile(file))
-                {
-                    if (Utils.IsBinary(file))
-                        searchBinaryStrings = UseBinaryStrings(searchType);
-                    else
-                        encoding = Utils.GetFileEncoding(file);
-                }
+                bool searchBinaryStrings = SelectEncoding(file, isArchive, searchType, codePage, out Encoding encoding);
 
                 IGrepEngine engine = searchBinaryStrings ?
                     GrepEngineFactory.CreateBinaryStringsEngine(SearchParams, FileFilter) :
@@ -752,6 +732,30 @@ namespace dnGREP.Common
                 Interlocked.Decrement(ref counter);
                 memoryGate.Exit(reservedMemory);
             }
+        }
+
+        /// <summary>
+        /// Chooses how to read a file. Returns true if the text strings are extracted from a binary file,
+        /// which does not depend on the encoding selected in the main window; that encoding is used for
+        /// the text files, and otherwise the encoding is detected.
+        /// </summary>
+        private static bool SelectEncoding(string file, bool isArchive, SearchType searchType, int codePage, out Encoding encoding)
+        {
+            encoding = codePage > -1 ? Encoding.GetEncoding(codePage) : Encoding.Default;
+
+            if (isArchive || Utils.IsPluginFile(file))
+                return false;
+
+            // a binary file is checked only when the encoding or the strings option needs to know
+            if (codePage == -1 || UseBinaryStrings(searchType))
+            {
+                if (Utils.IsBinary(file))
+                    return UseBinaryStrings(searchType);
+
+                if (codePage == -1)
+                    encoding = Utils.GetFileEncoding(file);
+            }
+            return false;
         }
 
         internal static bool UseBinaryStrings(SearchType searchType)

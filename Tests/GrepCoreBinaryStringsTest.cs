@@ -128,14 +128,37 @@ namespace Tests
         }
 
         [Fact]
-        public void ExplicitCodePageUsesThePlainTextEngine()
+        public void ExplicitEncodingDoesNotChangeTheBinaryStringSearch()
         {
             GrepSettings.Instance.Set(GrepSettings.Key.ExtractBinaryStrings, true);
 
-            foreach (GrepSearchResult result in Search("needle", SearchType.PlainText, 1252))
-            {
-                Assert.All(result.SearchResults, l => Assert.False(l.HasByteOffset));
-            }
+            GrepSearchResult result = Assert.Single(Search("needle", SearchType.PlainText, 1252));
+
+            GrepLine line = Assert.Single(result.SearchResults, l => !l.IsContext);
+            Assert.Equal(needleOffset, line.ByteOffset);
+        }
+
+        [Fact]
+        public void ExplicitEncodingIsUsedForTextFilesWhenBinaryFilesAreSearchedForStrings()
+        {
+            GrepSettings.Instance.Set(GrepSettings.Key.ExtractBinaryStrings, true);
+            string textPath = Path.Combine(folder, "latin1.txt");
+            File.WriteAllBytes(textPath, Encoding.GetEncoding(1252).GetBytes("caf\u00E9 needle"));
+
+            GrepCore core = new();
+            var results = core.Search([binaryPath, textPath], SearchType.PlainText, "caf\u00E9 needle", GrepSearchOption.Global, 1252);
+
+            GrepSearchResult text = Assert.Single(results);
+            Assert.Equal(textPath, text.FileNameReal);
+            Assert.All(text.SearchResults, l => Assert.False(l.HasByteOffset));
+
+            results = core.Search([binaryPath, textPath], SearchType.PlainText, "needle", GrepSearchOption.Global, 1252);
+
+            Assert.Equal(2, results.Count);
+            GrepSearchResult binary = Assert.Single(results, r => r.FileNameReal == binaryPath);
+            Assert.All(binary.SearchResults.Where(l => !l.IsContext), l => Assert.True(l.HasByteOffset));
+            text = Assert.Single(results, r => r.FileNameReal == textPath);
+            Assert.All(text.SearchResults, l => Assert.False(l.HasByteOffset));
         }
 
         [Fact]
