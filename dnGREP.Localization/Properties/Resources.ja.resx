@@ -4493,4 +4493,22 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Options_BinaryStringReset" xml:space="preserve">
     <value>リセット</value>
   </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>バイナリファイル内の文字列を検索し、エンコーディングを自動検出する</value>
+  </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>UTF-16 文字列を含める</value>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>バイナリファイル文字列の ANSI コードページ</value>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>なし (UTF-8 および UTF-16 のみ)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>文字列の最小長 (文字数)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>ラテン文字以外の文字列の最小長 (文字数)</value>
+  </data>
 </root>
