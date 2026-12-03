@@ -1039,7 +1039,7 @@ namespace dnGREP.Common
                             {
                                 mode = FileSearchType.Regex;
                             }
-                            else // wildcard, asterisk, or whatever defaul to this
+                            else // wildcard, asterisk, or whatever default to this
                             {
                                 mode = FileSearchType.Asterisk;
                             }

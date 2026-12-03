@@ -390,7 +390,7 @@ namespace dnGREP.Common
                 return string.IsNullOrWhiteSpace(Path.GetExtension(fileName));
 
             if (pattern == ".*")
-                return fileName.StartsWith(dot, StringComparison.OrdinalIgnoreCase);
+                return fileName.StartsWith(dot, StringComparison.Ordinal);
 
             if (pattern.StartsWith(star, StringComparison.OrdinalIgnoreCase) && pattern.IndexOf('*', 1) == -1 && !pattern.Contains('?', StringComparison.Ordinal))
                 return fileName.EndsWith(pattern[1..], StringComparison.CurrentCulture);

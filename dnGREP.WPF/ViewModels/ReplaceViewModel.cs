@@ -1049,16 +1049,18 @@ namespace dnGREP.WPF
 
         #region Replace Diff 
 
+        private static GrepEngineInitParams? _initParams;
         private static GrepEngineInitParams InitParameters
         {
             get
             {
-                return new GrepEngineInitParams(
-                    GrepSettings.Instance.Get<int>(GrepSettings.Key.ContextLinesBefore),
-                    GrepSettings.Instance.Get<int>(GrepSettings.Key.ContextLinesAfter),
-                    GrepSettings.Instance.Get<double>(GrepSettings.Key.FuzzyMatchThreshold),
-                    GrepSettings.Instance.Get<bool>(GrepSettings.Key.ShowVerboseMatchCount),
-                false);
+                _initParams ??= new GrepEngineInitParams(
+                        GrepSettings.Instance.Get<int>(GrepSettings.Key.ContextLinesBefore),
+                        GrepSettings.Instance.Get<int>(GrepSettings.Key.ContextLinesAfter),
+                        GrepSettings.Instance.Get<double>(GrepSettings.Key.FuzzyMatchThreshold),
+                        GrepSettings.Instance.Get<bool>(GrepSettings.Key.ShowVerboseMatchCount),
+                    false);
+                return _initParams;
             }
         }
 

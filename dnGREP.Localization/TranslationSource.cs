@@ -25,7 +25,7 @@ namespace dnGREP.Localization
         public event EventHandler? CurrentCultureChanging;
         public event EventHandler? CurrentCultureChanged;
 
-        public static Dictionary<string, string> AppCultures => new()
+        public static Dictionary<string, string> AppCultures { get; } = new()
             {
                 { "ar", "العربية" },
                 { "bg", "Български" },

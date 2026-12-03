@@ -13,7 +13,7 @@ namespace dnGREP.Common
             MaxSubfolderDepth = -1;
         }
 
-        public static FileFilter Default => new();
+        public static FileFilter Default { get; } = new();
 
         /// <summary>
         /// Stores the file filter parameters 

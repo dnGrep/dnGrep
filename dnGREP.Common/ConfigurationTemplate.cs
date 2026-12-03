@@ -8,7 +8,7 @@ namespace dnGREP.Common
 {
     public class ConfigurationTemplate(string  label, string exeFileName, string arguments, params string[] hintPath)
     {
-        public static Dictionary<string, ConfigurationTemplate?> EditorConfigurationTemplates => new()
+        public static Dictionary<string, ConfigurationTemplate?> EditorConfigurationTemplates { get; } = new()
         {
             {string.Empty, null},
             {"Acrobat", new ConfigurationTemplate("Acrobat", "acrobat.exe", @"/A ""page=%page"" %file", "ProgramFiles") },
@@ -22,7 +22,7 @@ namespace dnGREP.Common
             {"VSCode", new ConfigurationTemplate("VSCode", "code.exe", @"-r -g %file:%line:%column", "AppDataLocal", "ProgramFiles") },
         };
 
-        public static Dictionary<string, ConfigurationTemplate?> CompareConfigurationTemplates => new()
+        public static Dictionary<string, ConfigurationTemplate?> CompareConfigurationTemplates { get; } = new()
         {
             {string.Empty, null},
             {"Beyond Compare", new ConfigurationTemplate("Beyond Compare", "BComp.exe", string.Empty, "ProgramFiles") },
