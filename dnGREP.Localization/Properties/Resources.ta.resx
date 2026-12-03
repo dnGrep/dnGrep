@@ -3461,4 +3461,13 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Main_SortMenu_ErrorMessage" xml:space="preserve">
     <value>பிழை செய்தி</value>
   </data>
+  <data name="MessageBox_Remove" xml:space="preserve">
+    <value>அகற்று</value>
+  </data>
+  <data name="Options_SearchMemoryNoFixedLimit" xml:space="preserve">
+    <value>நிலையான வரம்பு இல்லை</value>
+  </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>மீட்டமை</value>
+  </data>
 </root>

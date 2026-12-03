@@ -521,7 +521,7 @@
     <value>Prikaži redove konteksta</value>
   </data>
   <data name="Test_CaseSensitive" xml:space="preserve">
-    <value>Osjetljiv na velika i mala slova</value>
+    <value>Osjetljiv na vrstu slova</value>
   </data>
   <data name="Test_DotAsNewline" xml:space="preserve">
     <value>_Točka kao nova linija</value>

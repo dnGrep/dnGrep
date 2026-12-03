@@ -3214,7 +3214,7 @@ dnGrep "C:\Programme\dnGrep" t\w*t</value>
     <value>Skript-Meldungen</value>
   </data>
   <data name="Options_NoFixedLimit" xml:space="preserve">
-    <value>Keine feste Begrenzung</value>
+    <value>Keine festes Limit</value>
   </data>
   <data name="ScriptHint_log_cmd" xml:space="preserve">
     <value>Schreibt eine Zeichenfolge oder die verstrichene Zeit in die Protokolldatei</value>
@@ -3797,5 +3797,97 @@ dnGrep "C:\Programme\dnGrep" t\w*t</value>
   </data>
   <data name="MessageBox_DoNotAskMeAgainWhenRemovingRecentItems" xml:space="preserve">
     <value>Frage nicht erneut nach beim Entfernen kürzlich verwendeter Einträge</value>
+  </data>
+  <data name="Main_ReportOption_HtmlFileFormat" xml:space="preserve">
+    <value>HTML Seite</value>
+  </data>
+  <data name="Main_ReplaceLog_CountReplacements" xml:space="preserve">
+    <value>{0} ersetzt</value>
+  </data>
+  <data name="Main_ReplaceLog_CountReplacementsSkipped" xml:space="preserve">
+    <value>{0} ersetzt, {1} übersprungen</value>
+  </data>
+  <data name="Main_ReplaceLog_StatusSummary" xml:space="preserve">
+    <value>Ersetzungsprotokoll: {0} Ersetzungen, {1} übersprungen, in {2} Zeilen in {3} Dateien</value>
+  </data>
+  <data name="Main_ReplaceLog_Title" xml:space="preserve">
+    <value>Ersetzungsprotokoll</value>
+  </data>
+  <data name="Replace_Remaining" xml:space="preserve">
+    <value>Verbleibende ersetzen</value>
+  </data>
+  <data name="ReplaceLogWriter_ReplaceWith" xml:space="preserve">
+    <value>Ersetzen durch: '{0}'</value>
+  </data>
+  <data name="ReplaceLogWriter_HasReplacements" xml:space="preserve">
+    <value>enthält {0} Ersetzungen in {1} Zeilen</value>
+  </data>
+  <data name="ReplaceLogWriter_ReplacedMatchesUnchanged" xml:space="preserve">
+    <value>{0} ({1} unverändert)</value>
+  </data>
+  <data name="Options_ReplaceLogEnabled" xml:space="preserve">
+    <value>Ersetzungsprotokoll anzeigen</value>
+  </data>
+  <data name="ReplaceLogWriter_ReplaceLog" xml:space="preserve">
+    <value>Ersetzungsprotokoll</value>
+  </data>
+  <data name="Main_MoreMenu_Save_HtmlLog" xml:space="preserve">
+    <value>Ersetzungsprotokoll als HTML</value>
+  </data>
+  <data name="Replace_RemainingToolTip" xml:space="preserve">
+    <value>Diesen und alle folgenden Treffer dateiübergreifend ersetzen und anwenden. Bereits ersetzte oder übersprungene Treffer bleiben unverändert.</value>
+  </data>
+  <data name="Options_SearchMemoryLimit" xml:space="preserve">
+    <value>Speicherlimit für parallel durchsuchte Dateien (% des installierten Arbeitsspeichers)</value>
+  </data>
+  <data name="Options_SearchMemoryLimitHint" xml:space="preserve">
+    <value>Große Dateien warten mit dem Start, bis andere Dateien abgeschlossen sind. Ein niedrigeres Limit verbraucht weniger Arbeitsspeicher, kann aber die Suche in sehr großen Dateien verlangsamen. Eine einzelne Datei, die größer als das Limit ist, wird dennoch durchsucht. Das Limit ist ein Schätzwert, sodass der tatsächliche Speicherverbrauch etwas höher ausfallen kann. Wählen Sie „Kein festes Limit“, um die Begrenzung zu deaktivieren.</value>
+  </data>
+  <data name="Options_SearchMemoryNoFixedLimit" xml:space="preserve">
+    <value>Kein festes Limit</value>
+  </data>
+  <data name="Options_IgnoreControlCharactersWhenDetectingBinaryFiles" xml:space="preserve">
+    <value>Steuerzeichen beim Erkennen von Binärdateien ignorieren</value>
+  </data>
+  <data name="Options_ArchiveMemoryThreshold" xml:space="preserve">
+    <value>Archivdateien bis zu (MB) in den Arbeitsspeicher entpacken</value>
+  </data>
+  <data name="ReplaceLogWriter_HeaderText" xml:space="preserve">
+    <value>Datei,Zeile,Ersetzungen,Unverändert,Alter Text,Neuer Text,Hinweis</value>
+  </data>
+  <data name="ReplaceLogWriter_ReplacedMatches" xml:space="preserve">
+    <value>{0} Treffer in {1} Zeilen in {2} Dateien ersetzt</value>
+  </data>
+  <data name="ReplaceLog_ReplacementContainsAGUIDTokenTheGUIDWrittenToTheFileDiffersFromAnyShownHere" xml:space="preserve">
+    <value>Die Ersetzung enthält ein GUID-Token; die in die Datei geschriebene GUID weicht von der hier angezeigten ab</value>
+  </data>
+  <data name="ReplaceLog_ReplacedTextIsNotShownForMultilineOrXPathReplace" xml:space="preserve">
+    <value>Der ersetzte Text wird bei mehrzeiligen oder XPath-Ersetzungen nicht angezeigt</value>
+  </data>
+  <data name="Options_ArchiveMemoryThresholdHint" xml:space="preserve">
+    <value>Entpackt Archivdateien bis zu dieser Größe für mehr Geschwindigkeit in den Arbeitsspeicher.
+Größere Dateien (sowie alle über 2 GB) werden in temporäre Dateien auf dem Datenträger entpackt.
+Auf 0 setzen, um immer den Datenträger zu verwenden. Maximum ist 2047 MB.</value>
+  </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>UTF-16-Zeichenfolgen einbeziehen</value>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>ANSI-Codepage für Zeichenfolgen in Binärdateien</value>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>Keine (nur UTF-8 und UTF-16)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>Mindestlänge von Zeichenkette in Zeichen</value>
+  </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>Mindestlänge nicht-lateinischer Zeichenkette in Zeichen</value>
+  </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>Nach Textzeichenfolgen in Binärdateien suchen und Kodierung automatisch erkennen</value>
   </data>
 </root>

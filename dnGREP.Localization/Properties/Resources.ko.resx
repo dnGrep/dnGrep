@@ -4169,4 +4169,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Options_SearchMemoryNoFixedLimit" xml:space="preserve">
     <value>고정 제한 없음</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>재설정</value>
+  </data>
 </root>

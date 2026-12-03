@@ -2743,4 +2743,7 @@ dnGrep /f "C:\Program Files\dnGrep" /pm *.txt;*.xml /s t\w*t /st Regex</value>
   <data name="Main_ResultsHeader_Matches" xml:space="preserve">
     <value>Vasted</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Lähtesta</value>
+  </data>
 </root>
