@@ -84,6 +84,6 @@
     <PackageReference Include="NLog">
       <Version>6.2.2</Version>
     </PackageReference>
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
   </ItemGroup>
 </Project>
