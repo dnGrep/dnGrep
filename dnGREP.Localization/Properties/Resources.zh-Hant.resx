@@ -4515,4 +4515,25 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
 較大的檔案 (及任何超過 2 GB 的檔案) 將解壓縮至硬碟暫存檔.
 設為 0 表示一律使用硬碟. 最大值為 2047 MB.</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>在二進位檔案中搜尋文字字串, 並自動偵測編碼</value>
+  </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>包含 UTF-16 字串</value>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>二進位檔案字串的 ANSI 字碼頁</value>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>無 (僅限 UTF-8 與 UTF-16)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>字串最小字元長度</value>
+  </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>非拉丁字串最小字元長度</value>
+  </data>
 </root>

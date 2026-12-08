@@ -3548,4 +3548,7 @@ Defina como 0 para usar sempre o disco. O máximo é 2047 MB.</value>
   <data name="ReplaceLog_ReplacedTextIsNotShownForMultilineOrXPathReplace" xml:space="preserve">
     <value>o texto substituído não é exibido para substituição multilinha ou XPath</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Redefinir</value>
+  </data>
 </root>

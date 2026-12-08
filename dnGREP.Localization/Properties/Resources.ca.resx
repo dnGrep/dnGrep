@@ -3075,4 +3075,7 @@ dnGrep /f "C:\Program Files\dnGrep" /pm *.txt;*.xml /s t\w*t /st Regex</value>
   <data name="Main_ResultsHeader_Matches" xml:space="preserve">
     <value>Coincidències</value>
   </data>
+  <data name="Options_BinaryStringReset" xml:space="preserve">
+    <value>Restableix</value>
+  </data>
 </root>
