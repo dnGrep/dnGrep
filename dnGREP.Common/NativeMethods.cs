@@ -18,6 +18,12 @@ namespace dnGREP.Common
     {
         private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
+        public static Encoding GetSystemAnsiEncoding()
+        {
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+            return Encoding.GetEncoding((int)PInvoke.GetACP());
+        }
+
         /// <summary>
         /// Converts a numeric value into a string that represents the number expressed as a size value in bytes, kilobytes, megabytes, or gigabytes, depending on the size.
         /// </summary>

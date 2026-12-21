@@ -82,13 +82,21 @@ namespace dnGREP.WPF
             HexLengthOptions = [8, 16, 32, 64, 128];
 
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+            EncodingDetectionFallbackCodePages =
+            [
+                new(Resources.Options_EncodingDetectionFallbackCodePageNone, -1),
+                .. System.Text.Encoding.GetEncodings()
+                    .Select(ei => ei.GetEncoding())
+                    .Select(e => new KeyValuePair<string, int>($"{e.EncodingName} (CP{e.CodePage})", e.CodePage))
+                    .OrderBy(kv => kv.Key, StringComparer.CurrentCulture),
+            ];
             BinaryStringCodePages =
             [
                 new(Resources.Options_BinaryStringCodePageNone, -1),
                 .. System.Text.Encoding.GetEncodings()
                     .Select(ei => ei.GetEncoding())
                     .Where(BinaryStringExtractor.IsSupportedCodePage)
-                    .Select(e => new KeyValuePair<string, int>(e.EncodingName, e.CodePage))
+                    .Select(e => new KeyValuePair<string, int>($"{e.EncodingName} (CP{e.CodePage})", e.CodePage))
                     .OrderBy(kv => kv.Key, StringComparer.CurrentCulture),
             ];
 
@@ -187,6 +195,8 @@ namespace dnGREP.WPF
         public List<int> HexLengthOptions { get; }
 
         public List<KeyValuePair<string, int>> BinaryStringCodePages { get; }
+
+        public List<KeyValuePair<string, int>> EncodingDetectionFallbackCodePages { get; }
 
         public ObservableCollection<PluginViewModel> Plugins { get; } = [];
 
@@ -480,6 +490,23 @@ namespace dnGREP.WPF
 
         [ObservableProperty]
         private bool detectEncodingForFileNamePattern;
+
+        [ObservableProperty]
+        private int encodingDetectionConfidenceThreshold;
+
+        [ObservableProperty]
+        private bool encodingDetectionFallbackToWindowsDefault;
+
+        [ObservableProperty]
+        private int encodingDetectionFallbackCodePage = -1;
+
+        partial void OnEncodingDetectionFallbackToWindowsDefaultChanged(bool value)
+        {
+            if (value)
+                EncodingDetectionFallbackCodePage = -1;
+            else if (EncodingDetectionFallbackCodePage == -1)
+                EncodingDetectionFallbackCodePage = System.Text.Encoding.UTF8.CodePage;
+        }
 
         [ObservableProperty]
         private bool autoExpandSearchTree;
@@ -837,6 +864,9 @@ namespace dnGREP.WPF
                 NavigationToolsSize != Settings.Get<ToolSize>(GrepSettings.Key.NavToolsSize) ||
                 AllowSearchWithEmptyPattern != Settings.Get<bool>(GrepSettings.Key.AllowSearchingForFileNamePattern) ||
                 DetectEncodingForFileNamePattern != Settings.Get<bool>(GrepSettings.Key.DetectEncodingForFileNamePattern) ||
+                EncodingDetectionConfidenceThreshold != Settings.Get<int>(GrepSettings.Key.EncodingDetectionConfidenceThreshold) ||
+                EncodingDetectionFallbackToWindowsDefault != Settings.Get<bool>(GrepSettings.Key.EncodingDetectionFallbackToWindowsDefault) ||
+                EncodingDetectionFallbackCodePage != Settings.Get<int>(GrepSettings.Key.EncodingDetectionFallbackCodePage) ||
                 AutoExpandSearchTree != Settings.Get<bool>(GrepSettings.Key.ExpandResults) ||
                 ShowVerboseMatchCount != Settings.Get<bool>(GrepSettings.Key.ShowVerboseMatchCount) ||
                 ReplaceLogEnabled != Settings.Get<bool>(GrepSettings.Key.ReplaceLogEnabled) ||
@@ -1212,6 +1242,9 @@ namespace dnGREP.WPF
             NavigationToolsSize = Settings.Get<ToolSize>(GrepSettings.Key.NavToolsSize);
             AllowSearchWithEmptyPattern = Settings.Get<bool>(GrepSettings.Key.AllowSearchingForFileNamePattern);
             DetectEncodingForFileNamePattern = Settings.Get<bool>(GrepSettings.Key.DetectEncodingForFileNamePattern);
+            EncodingDetectionConfidenceThreshold = Math.Clamp(Settings.Get<int>(GrepSettings.Key.EncodingDetectionConfidenceThreshold), 0, 100);
+            EncodingDetectionFallbackCodePage = Settings.Get<int>(GrepSettings.Key.EncodingDetectionFallbackCodePage);
+            EncodingDetectionFallbackToWindowsDefault = Settings.Get<bool>(GrepSettings.Key.EncodingDetectionFallbackToWindowsDefault);
             AutoExpandSearchTree = Settings.Get<bool>(GrepSettings.Key.ExpandResults);
             ShowVerboseMatchCount = Settings.Get<bool>(GrepSettings.Key.ShowVerboseMatchCount);
             ReplaceLogEnabled = Settings.Get<bool>(GrepSettings.Key.ReplaceLogEnabled);
@@ -1448,6 +1481,9 @@ namespace dnGREP.WPF
             Settings.Set(GrepSettings.Key.NavToolsSize, NavigationToolsSize);
             Settings.Set(GrepSettings.Key.AllowSearchingForFileNamePattern, AllowSearchWithEmptyPattern);
             Settings.Set(GrepSettings.Key.DetectEncodingForFileNamePattern, DetectEncodingForFileNamePattern);
+            Settings.Set(GrepSettings.Key.EncodingDetectionConfidenceThreshold, EncodingDetectionConfidenceThreshold);
+            Settings.Set(GrepSettings.Key.EncodingDetectionFallbackToWindowsDefault, EncodingDetectionFallbackToWindowsDefault);
+            Settings.Set(GrepSettings.Key.EncodingDetectionFallbackCodePage, EncodingDetectionFallbackCodePage);
             Settings.Set(GrepSettings.Key.ExpandResults, AutoExpandSearchTree);
             Settings.Set(GrepSettings.Key.ShowVerboseMatchCount, ShowVerboseMatchCount);
             Settings.Set(GrepSettings.Key.ReplaceLogEnabled, ReplaceLogEnabled);

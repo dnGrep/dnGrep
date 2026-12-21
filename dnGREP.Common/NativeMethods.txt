@@ -1,4 +1,5 @@
 ﻿CreateSymbolicLinkW
+GetACP
 GetOpenClipboardWindow
 GetShortPathName
 GetWindowThreadProcessId

@@ -4770,4 +4770,24 @@ Set to 0 to always use disk. Maximum is 2047 MB.</value>
     <value>replaced text is not shown for multiline or XPath replace</value>
     <comment>Note attached to replace log entries</comment>
   </data>
+  <data name="Options_EncodingDetectionConfidenceThreshold" xml:space="preserve">
+    <value>Encoding detection confidence threshold:</value>
+    <comment>Options dialog, minimum confidence percentage for automatic encoding detection</comment>
+  </data>
+  <data name="Options_EncodingDetectionConfidenceThresholdHint" xml:space="preserve">
+    <value>When detection confidence is below this percentage, use the selected fallback encoding.</value>
+    <comment>Options dialog, encoding detection confidence threshold tooltip</comment>
+  </data>
+  <data name="Options_EncodingDetectionFallbackToWindowsDefault" xml:space="preserve">
+    <value>Use the Windows default encoding as the detection fallback</value>
+    <comment>Options dialog, encoding detection fallback checkbox</comment>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePage" xml:space="preserve">
+    <value>Fallback code page:</value>
+    <comment>Options dialog, encoding detection fallback code page label</comment>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePageNone" xml:space="preserve">
+    <value>Windows default</value>
+    <comment>Options dialog, combo box item meaning no fallback code page is selected</comment>
+  </data>
 </root>

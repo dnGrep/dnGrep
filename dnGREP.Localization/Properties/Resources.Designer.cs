@@ -5267,6 +5267,33 @@ namespace dnGREP.Localization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ANSI code page for binary file strings.
+        /// </summary>
+        public static string Options_BinaryStringCodePage {
+            get {
+                return ResourceManager.GetString("Options_BinaryStringCodePage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None (UTF-8 and UTF-16 only).
+        /// </summary>
+        public static string Options_BinaryStringCodePageNone {
+            get {
+                return ResourceManager.GetString("Options_BinaryStringCodePageNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset.
+        /// </summary>
+        public static string Options_BinaryStringReset {
+            get {
+                return ResourceManager.GetString("Options_BinaryStringReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ….
         /// </summary>
         public static string Options_BrowseFileLocation {
@@ -5708,6 +5735,51 @@ namespace dnGREP.Localization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Encoding detection confidence threshold:.
+        /// </summary>
+        public static string Options_EncodingDetectionConfidenceThreshold {
+            get {
+                return ResourceManager.GetString("Options_EncodingDetectionConfidenceThreshold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When detection confidence is below this percentage, use the selected fallback encoding..
+        /// </summary>
+        public static string Options_EncodingDetectionConfidenceThresholdHint {
+            get {
+                return ResourceManager.GetString("Options_EncodingDetectionConfidenceThresholdHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fallback code page:.
+        /// </summary>
+        public static string Options_EncodingDetectionFallbackCodePage {
+            get {
+                return ResourceManager.GetString("Options_EncodingDetectionFallbackCodePage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows default.
+        /// </summary>
+        public static string Options_EncodingDetectionFallbackCodePageNone {
+            get {
+                return ResourceManager.GetString("Options_EncodingDetectionFallbackCodePageNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the Windows default encoding as the detection fallback.
+        /// </summary>
+        public static string Options_EncodingDetectionFallbackToWindowsDefault {
+            get {
+                return ResourceManager.GetString("Options_EncodingDetectionFallbackToWindowsDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to End of document.
         /// </summary>
         public static string Options_EndOfDocument {
@@ -5994,67 +6066,13 @@ namespace dnGREP.Localization.Properties {
                 return ResourceManager.GetString("Options_IgnoreControlCharactersWhenDetectingBinaryFiles", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Search for text strings in binary files, detecting the encoding automatically.
-        /// </summary>
-        public static string Options_SearchTextStringsInBinaryFiles {
-            get {
-                return ResourceManager.GetString("Options_SearchTextStringsInBinaryFiles", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Include UTF-16 strings.
         /// </summary>
         public static string Options_IncludeUtf16StringsInBinaryFiles {
             get {
                 return ResourceManager.GetString("Options_IncludeUtf16StringsInBinaryFiles", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to ANSI code page for binary file strings.
-        /// </summary>
-        public static string Options_BinaryStringCodePage {
-            get {
-                return ResourceManager.GetString("Options_BinaryStringCodePage", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to None (UTF-8 and UTF-16 only).
-        /// </summary>
-        public static string Options_BinaryStringCodePageNone {
-            get {
-                return ResourceManager.GetString("Options_BinaryStringCodePageNone", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Minimum string length in characters.
-        /// </summary>
-        public static string Options_MinimumBinaryStringLength {
-            get {
-                return ResourceManager.GetString("Options_MinimumBinaryStringLength", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Minimum length of non-Latin strings in characters.
-        /// </summary>
-        public static string Options_MinimumBinaryStringNonLatinLength {
-            get {
-                return ResourceManager.GetString("Options_MinimumBinaryStringNonLatinLength", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Reset.
-        /// </summary>
-        public static string Options_BinaryStringReset {
-            get {
-                return ResourceManager.GetString("Options_BinaryStringReset", resourceCulture);
             }
         }
         
@@ -6253,6 +6271,24 @@ namespace dnGREP.Localization.Properties {
         public static string Options_MinimizeToNotificationArea {
             get {
                 return ResourceManager.GetString("Options_MinimizeToNotificationArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum string length in characters.
+        /// </summary>
+        public static string Options_MinimumBinaryStringLength {
+            get {
+                return ResourceManager.GetString("Options_MinimumBinaryStringLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum length of non-Latin strings in characters.
+        /// </summary>
+        public static string Options_MinimumBinaryStringNonLatinLength {
+            get {
+                return ResourceManager.GetString("Options_MinimumBinaryStringNonLatinLength", resourceCulture);
             }
         }
         
@@ -6820,6 +6856,15 @@ namespace dnGREP.Localization.Properties {
         public static string Options_SearchOptions {
             get {
                 return ResourceManager.GetString("Options_SearchOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search for text strings in binary files, detecting the encoding automatically.
+        /// </summary>
+        public static string Options_SearchTextStringsInBinaryFiles {
+            get {
+                return ResourceManager.GetString("Options_SearchTextStringsInBinaryFiles", resourceCulture);
             }
         }
         
