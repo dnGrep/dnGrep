@@ -3551,4 +3551,22 @@ Defina como 0 para usar sempre o disco. O máximo é 2047 MB.</value>
   <data name="Options_BinaryStringReset" xml:space="preserve">
     <value>Redefinir</value>
   </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>Pesquisar strings de texto em arquivos binários, detectando a codificação automaticamente</value>
+  </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>Incluir strings UTF-16</value>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>Página de código ANSI para strings de arquivos binários</value>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>Nenhuma (somente UTF-8 e UTF-16)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>Comprimento mínimo da string em caracteres</value>
+  </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>Comprimento mínimo de strings não latinas em caracteres</value>
+  </data>
 </root>
