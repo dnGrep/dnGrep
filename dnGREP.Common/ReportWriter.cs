@@ -376,6 +376,14 @@ namespace dnGREP.Common
             return sb.ToString();
         }
 
+        private static bool SkipFileInGroupPreview(GrepSearchResult result, ReportOptions options, int limit)
+        {
+            // Reading SearchResults can reopen the file. Already loaded lines may contain
+            // captures that are not present in the file-level matches.
+            return limit >= 0 && !options.IncludeFileInformation && !options.OutputOnSeparateLines &&
+                !result.HasSearchResults && !result.Matches.Any(m => m.Groups.Count != 0);
+        }
+
         private static string GetGroupsAsText(List<GrepSearchResult> source, ReportOptions options, int limit)
         {
             int lineCount = 0;
@@ -385,6 +393,9 @@ namespace dnGREP.Common
 
             foreach (GrepSearchResult result in source)
             {
+                if (SkipFileInGroupPreview(result, options, limit))
+                    continue;
+
                 bool firstOne = true;
 
                 if (options.IncludeFileInformation)
@@ -402,6 +413,7 @@ namespace dnGREP.Common
                 if (result.SearchResults.Count != 0)
                 {
                     bool mergeLines = !options.IncludeFileInformation && !options.OutputOnSeparateLines;
+                    bool wroteGroup = false;
 
                     foreach (GrepLine line in result.SearchResults.Where(l => !l.IsContext))
                     {
@@ -412,6 +424,7 @@ namespace dnGREP.Common
                         foreach (GrepMatch match in line.Matches.Where(m => m.Groups.Count != 0))
                         {
                             lineHasGroups = true;
+                            wroteGroup = true;
                             foreach (GrepCaptureGroup group in match.Groups)
                             {
                                 if (options.IncludeFileInformation && firstOne)
@@ -465,7 +478,7 @@ namespace dnGREP.Common
                     }
 
                     // end of file
-                    if (mergeLines)
+                    if (mergeLines && wroteGroup)
                     {
                         sb.Remove(sb.Length - separator.Length, separator.Length);
                         sb.Append(Environment.NewLine);
@@ -843,6 +856,9 @@ namespace dnGREP.Common
 
             foreach (GrepSearchResult result in source)
             {
+                if (SkipFileInGroupPreview(result, options, limit))
+                    continue;
+
                 if (result.SearchResults.Count == 0 && options.IncludeFileInformation)
                 {
                     sb.AppendLineQuoted(result.FileNameDisplayed);
@@ -851,6 +867,7 @@ namespace dnGREP.Common
                 else
                 {
                     bool mergeLines = !options.IncludeFileInformation && !options.OutputOnSeparateLines;
+                    bool wroteGroup = false;
 
                     foreach (GrepLine line in result.SearchResults.Where(l => !l.IsContext))
                     {
@@ -863,6 +880,7 @@ namespace dnGREP.Common
                         foreach (GrepMatch match in line.Matches.Where(m => m.Groups.Count != 0))
                         {
                             lineHasGroups = true;
+                            wroteGroup = true;
                             foreach (GrepCaptureGroup group in match.Groups)
                             {
                                 if (firstOne)
@@ -919,7 +937,7 @@ namespace dnGREP.Common
                     }
 
                     // end of file
-                    if (mergeLines)
+                    if (mergeLines && wroteGroup)
                     {
                         sb.Remove(sb.Length - separator.Length, separator.Length);
                         sb.Append(Environment.NewLine);
