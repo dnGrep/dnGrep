@@ -3654,6 +3654,24 @@ Daha büyük dosyalar (ve 2 GB'ı aşan tüm dosyalar) geçici disk dosyalarına
 Her zaman disk kullanılması için 0 olarak ayarlayın. Maksimum değer 2047 MB'tır.</value>
   </data>
   <data name="Options_BinaryStringReset" xml:space="preserve">
-    <value>Sıfırla</value>
+    <value>Sıfırlama</value>
+  </data>
+  <data name="Options_SearchTextStringsInBinaryFiles" xml:space="preserve">
+    <value>İkili dosyalarda metin dizelerini arayarak kodlamayı otomatik olarak tespit et</value>
+  </data>
+  <data name="Options_IncludeUtf16StringsInBinaryFiles" xml:space="preserve">
+    <value>UTF-16 dizelerini dahil et</value>
+  </data>
+  <data name="Options_BinaryStringCodePage" xml:space="preserve">
+    <value>İkili dosya dizeleri için ANSI kod sayfası</value>
+  </data>
+  <data name="Options_BinaryStringCodePageNone" xml:space="preserve">
+    <value>Yok (Yalnızca UTF-8 ve UTF-16)</value>
+  </data>
+  <data name="Options_MinimumBinaryStringLength" xml:space="preserve">
+    <value>Karakter sayısı olarak minimum dize uzunluğu</value>
+  </data>
+  <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
+    <value>Latin alfabesi dışındaki dizilerin karakter cinsinden minimum uzunluğu</value>
   </data>
 </root>

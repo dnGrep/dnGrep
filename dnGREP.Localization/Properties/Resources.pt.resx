@@ -3058,7 +3058,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
     <value>Apagar _linha</value>
   </data>
   <data name="Script_Editor_File" xml:space="preserve">
-    <value>_Arquivo</value>
+    <value>_Ficheiro</value>
   </data>
   <data name="Script_Editor_MoveDown" xml:space="preserve">
     <value>Mover linhas selecionadas para baixo</value>
