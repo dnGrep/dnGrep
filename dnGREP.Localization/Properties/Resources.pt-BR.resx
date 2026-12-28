@@ -1675,7 +1675,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
     <value>segundos</value>
   </data>
   <data name="Options_ToChangeThisSettingRunDnGREPAsAdministrator" xml:space="preserve">
-    <value>Execute o dnGrep como Administrador para alterar esta configuração.</value>
+    <value>Execute o dnGrep como administrador para alterar esta configuração.</value>
   </data>
   <data name="Options_UseDefault" xml:space="preserve">
     <value>Usar fonte padrão</value>
