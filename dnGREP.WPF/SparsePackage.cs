@@ -94,7 +94,7 @@ namespace dnGREP.WPF
             {
                 using Process ps = new();
                 ps.StartInfo.FileName = "powershell.exe";
-                ps.StartInfo.Arguments = "-Command " + arguments;
+                ps.StartInfo.Arguments = "-NoProfile -Command " + arguments;
                 ps.EnableRaisingEvents = true;
                 ps.StartInfo.RedirectStandardOutput = true;
                 ps.StartInfo.RedirectStandardError = true;
@@ -109,7 +109,7 @@ namespace dnGREP.WPF
 
                 if (!string.IsNullOrEmpty(standardError))
                 {
-                    logger.Error("Powershell.exe -Command {0} error:{2}{1}", arguments, standardError, Environment.NewLine);
+                    logger.Error("Powershell.exe -NoProfile -Command {0} error:{2}{1}", arguments, standardError, Environment.NewLine);
                 }
 
                 if (successIfStdOutIsNotEmpty)
