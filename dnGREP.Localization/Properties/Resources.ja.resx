@@ -4511,4 +4511,19 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
     <value>ラテン文字以外の文字列の最小長 (文字数)</value>
   </data>
+  <data name="Options_EncodingDetectionConfidenceThreshold" xml:space="preserve">
+    <value>エンコーディング検出の信頼度しきい値 :</value>
+  </data>
+  <data name="Options_EncodingDetectionConfidenceThresholdHint" xml:space="preserve">
+    <value>検出の信頼度がこのパーセンテージを下回る場合は、選択されたフォールバックエンコーディングを使用します。</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackToWindowsDefault" xml:space="preserve">
+    <value>検出のフォールバックとして Windows の既定のエンコーディングを使用する</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePage" xml:space="preserve">
+    <value>フォールバック・コードページ :</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePageNone" xml:space="preserve">
+    <value>Windows デフォルト</value>
+  </data>
 </root>
