@@ -3775,4 +3775,19 @@ Ange 0 för att alltid använda disken. Maxvärdet är 2047 MB.</value>
   <data name="ReplaceLog_ReplacedTextIsNotShownForMultilineOrXPathReplace" xml:space="preserve">
     <value>ersatt text visas inte vid flerradig ersättning eller XPath-ersättning</value>
   </data>
+  <data name="Options_EncodingDetectionConfidenceThreshold" xml:space="preserve">
+    <value>Konfidensgräns för kodningsdetektering:</value>
+  </data>
+  <data name="Options_EncodingDetectionConfidenceThresholdHint" xml:space="preserve">
+    <value>När detektionssäkerheten är under denna procentandel, använd den valda reservkodningen.</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackToWindowsDefault" xml:space="preserve">
+    <value>Använd Windows standardkodning som reserv för detektering</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePage" xml:space="preserve">
+    <value>Reservkodsida:</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePageNone" xml:space="preserve">
+    <value>Windows standard</value>
+  </data>
 </root>
