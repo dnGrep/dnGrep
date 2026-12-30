@@ -1261,4 +1261,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Main_ResultsHeader_Type" xml:space="preserve">
     <value>Tipo</value>
   </data>
+  <data name="BookmarkDetails_BookmarkName" xml:space="preserve">
+    <value>Nome Segnalibro:</value>
+  </data>
 </root>
