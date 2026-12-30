@@ -4541,4 +4541,7 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Options_SearchMemoryLimit" xml:space="preserve">
     <value>Ограничение на паметта при едновременно търсене във файлове (% от общата памет)</value>
   </data>
+  <data name="ReplaceLogWriter_ReplaceLog" xml:space="preserve">
+    <value>Дневник на замененото</value>
+  </data>
 </root>
