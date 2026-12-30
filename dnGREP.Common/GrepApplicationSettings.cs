@@ -98,6 +98,12 @@ namespace dnGREP.Common
             public const string AllowSearchingForFileNamePattern = "AllowSearchingForFileNamePattern";
             [DefaultValue(true)]
             public const string DetectEncodingForFileNamePattern = "DetectEncodingForFileNamePattern";
+            [DefaultValue(60)]
+            public const string EncodingDetectionConfidenceThreshold = "EncodingDetectionConfidenceThreshold";
+            [DefaultValue(true)]
+            public const string EncodingDetectionFallbackToWindowsDefault = "EncodingDetectionFallbackToWindowsDefault";
+            [DefaultValue(-1)]
+            public const string EncodingDetectionFallbackCodePage = "EncodingDetectionFallbackCodePage";
             [DefaultValue("")]
             public const string CompareApplication = "CompareApplication";
             [DefaultValue("")]

@@ -579,12 +579,19 @@ namespace dnGREP.Common
             var results = CharsetDetector.DetectFromStream(stream, MaxEncodingDetectionBytes);
             // Get the best Detection
             DetectionDetail resultDetected = results.Detected;
+            float confidenceThreshold = Math.Clamp(
+                GrepSettings.Instance.Get<int>(GrepSettings.Key.EncodingDetectionConfidenceThreshold), 0, 100) / 100f;
+            if (resultDetected != null && resultDetected.Confidence < confidenceThreshold)
+            {
+                return GetEncodingDetectionFallback();
+            }
+
             // Get the System.Text.Encoding of the found encoding (can be null if not available)
-            Encoding encoding = resultDetected?.Encoding ?? Encoding.Default;
+            Encoding encoding = resultDetected?.Encoding ?? GetEncodingDetectionFallback();
             bool detectedAscii = resultDetected != null &&
                 resultDetected.EncodingName.Equals("ascii", StringComparison.OrdinalIgnoreCase);
 
-            Encoding checkedEncoding = CheckForUnicodeWithNoBOM(encoding, resultDetected, stream);
+            Encoding checkedEncoding = CheckForUnicodeWithNoBOM(encoding, resultDetected, stream, confidenceThreshold);
 
             // Only the start of a large file was inspected, and it is plain ASCII. Non-ASCII text
             // may follow, and a full scan would then have found UTF-8. UTF-8 decodes the ASCII text
@@ -598,12 +605,23 @@ namespace dnGREP.Common
             return checkedEncoding;
         }
 
+        private static Encoding GetEncodingDetectionFallback()
+        {
+            if (GrepSettings.Instance.Get<bool>(GrepSettings.Key.EncodingDetectionFallbackToWindowsDefault))
+            {
+                return NativeMethods.GetSystemAnsiEncoding();
+            }
+
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+            return Encoding.GetEncoding(GrepSettings.Instance.Get<int>(GrepSettings.Key.EncodingDetectionFallbackCodePage));
+        }
+
         private static Encoding CheckForUnicodeWithNoBOM(Encoding encoding, DetectionDetail? resultDetected,
-            Stream readStream)
+            Stream readStream, float confidenceThreshold)
         {
             if (resultDetected != null)
             {
-                if (resultDetected.Confidence >= 0.5f &&
+                if (resultDetected.Confidence >= confidenceThreshold &&
                     (resultDetected.HasBOM ||
                     resultDetected.EncodingName.Equals("utf-8", StringComparison.OrdinalIgnoreCase)))
                 {
@@ -2940,7 +2958,7 @@ namespace dnGREP.Common
             if (string.IsNullOrEmpty(text))
                 return false;
 
-            var span = text.AsSpan();  
+            var span = text.AsSpan();
             for (int i = 0; i < span.Length; i++)
             {
                 if (char.IsWhiteSpace(span[i]))
