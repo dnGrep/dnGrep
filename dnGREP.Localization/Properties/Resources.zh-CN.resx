@@ -4594,4 +4594,19 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
     <value>非拉丁字母字符串最少由几个字符组成</value>
   </data>
+  <data name="Options_EncodingDetectionConfidenceThreshold" xml:space="preserve">
+    <value>编码检测可信度阈值：</value>
+  </data>
+  <data name="Options_EncodingDetectionConfidenceThresholdHint" xml:space="preserve">
+    <value>检测可信度低于这个百分比时，使用所选的备选编码。</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackToWindowsDefault" xml:space="preserve">
+    <value>使用 Windows 默认编码方式作为检测备选</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePage" xml:space="preserve">
+    <value>备选代码页：</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePageNone" xml:space="preserve">
+    <value>Windows 默认</value>
+  </data>
 </root>

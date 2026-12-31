@@ -3899,4 +3899,19 @@ Mettre à 0 pour toujours utiliser le disque. La valeur maximale est de 2 047 
   <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
     <value>Longueur minimale des chaînes non latines en caractères</value>
   </data>
+  <data name="Options_EncodingDetectionConfidenceThreshold" xml:space="preserve">
+    <value>Seuil de confiance pour la détection de l'encodage :</value>
+  </data>
+  <data name="Options_EncodingDetectionConfidenceThresholdHint" xml:space="preserve">
+    <value>Lorsque le seuil de confiance pour la détection est inférieur à ce pourcentage, utiliser l'encodage alternatif sélectionné.</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackToWindowsDefault" xml:space="preserve">
+    <value>Utiliser l'encodage par défaut de Windows comme encodage alternatif pour la détection</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePage" xml:space="preserve">
+    <value>Page de codes alternatives :</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePageNone" xml:space="preserve">
+    <value>Windows par défaut</value>
+  </data>
 </root>
