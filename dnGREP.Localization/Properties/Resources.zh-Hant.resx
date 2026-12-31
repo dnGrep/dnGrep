@@ -4536,4 +4536,19 @@ dnGrep "C:\Program Files\dnGrep" t\w*t</value>
   <data name="Options_MinimumBinaryStringNonLatinLength" xml:space="preserve">
     <value>非拉丁字串最小字元長度</value>
   </data>
+  <data name="Options_EncodingDetectionConfidenceThreshold" xml:space="preserve">
+    <value>編碼偵測信心閾值:</value>
+  </data>
+  <data name="Options_EncodingDetectionConfidenceThresholdHint" xml:space="preserve">
+    <value>當偵測信心度低於此百分比時，使用所選的備用編碼.</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackToWindowsDefault" xml:space="preserve">
+    <value>使用 Windows 預設編碼作為偵測備用方案</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePage" xml:space="preserve">
+    <value>備用字碼頁:</value>
+  </data>
+  <data name="Options_EncodingDetectionFallbackCodePageNone" xml:space="preserve">
+    <value>Windows 預設</value>
+  </data>
 </root>
